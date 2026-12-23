@@ -149,8 +149,8 @@
                     <span>নোটিশ</span>
                 </div>
                 <div class="overflow-hidden whitespace-nowrap ml-3 relative flex-1">
-                    <div class="animate-marquee text-xs font-medium text-slate-700 dark:text-cyan-200">
-                        আমাদের ঈশ্বরদী পোর্টালে সবাইকে স্বাগতম। ক্যাটাগরিভিত্তিক সকল তথ্য অ্যাডমিন প্যানেল থেকে হালনাগাদ করা হয়।
+                    <div id="notice-ticker-content" class="animate-marquee text-xs font-medium text-slate-700 dark:text-cyan-200">
+                        <!-- Rendered dynamically -->
                     </div>
                 </div>
             </div>
@@ -166,11 +166,11 @@
 
             <!-- QUICK ACTION PILLS -->
             <div class="grid grid-cols-3 gap-2.5">
-                <button onclick="showQuickModal('বিজ্ঞাপন')" class="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 rounded-2xl py-2.5 px-3 flex items-center justify-center space-x-2 shadow-sm hover:border-cyan-500 transition">
+                <button onclick="openAdsModal()" class="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 rounded-2xl py-2.5 px-3 flex items-center justify-center space-x-2 shadow-sm hover:border-cyan-500 transition">
                     <i class="fa-solid fa-bullhorn text-cyan-600 text-sm"></i>
                     <span class="text-xs font-semibold">বিজ্ঞাপন</span>
                 </button>
-                <button onclick="showQuickModal('মার্কেটপ্লেস')" class="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 rounded-2xl py-2.5 px-3 flex items-center justify-center space-x-2 shadow-sm hover:border-cyan-500 transition">
+                <button onclick="openMarketplaceModal()" class="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 rounded-2xl py-2.5 px-3 flex items-center justify-center space-x-2 shadow-sm hover:border-emerald-500 transition">
                     <i class="fa-solid fa-store text-emerald-600 text-sm"></i>
                     <span class="text-xs font-semibold">মার্কেটপ্লেস</span>
                 </button>
@@ -310,6 +310,51 @@
                 </button>
             </div>
 
+            <!-- Notice Board Management Section -->
+            <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm space-y-3">
+                <h3 class="font-bold text-sm text-cyan-600 flex items-center space-x-2">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>নোটিশ বোর্ড ম্যানেজমেন্ট</span>
+                </h3>
+                <div class="flex space-x-2">
+                    <input type="text" id="new-notice-input" placeholder="নতুন নোটিশ লিখুন..." class="flex-1 text-xs bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl p-2.5 focus:outline-none">
+                    <button onclick="addNotice()" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-4 py-2 rounded-xl shadow">যোগ করুন</button>
+                </div>
+                <div id="admin-notice-list" class="space-y-2 pt-2">
+                    <!-- Notices injected via JS -->
+                </div>
+            </div>
+
+            <!-- Advertisement Management Section -->
+            <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm space-y-3">
+                <h3 class="font-bold text-sm text-cyan-600 flex items-center space-x-2">
+                    <i class="fa-solid fa-ad"></i>
+                    <span>বিজ্ঞাপন ম্যানেজমেন্ট</span>
+                </h3>
+                <button onclick="openAddAdModal()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold py-2.5 rounded-xl shadow transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>নতুন বিজ্ঞাপন যোগ করুন</span>
+                </button>
+                <div id="admin-ads-list" class="space-y-2 pt-2">
+                    <!-- Ads injected via JS -->
+                </div>
+            </div>
+
+            <!-- Marketplace Management Section -->
+            <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm space-y-3">
+                <h3 class="font-bold text-sm text-cyan-600 flex items-center space-x-2">
+                    <i class="fa-solid fa-store"></i>
+                    <span>মার্কেটপ্লেস পণ্য ম্যানেজমেন্ট</span>
+                </h3>
+                <button onclick="openAddMarketplaceModal()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl shadow transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>মার্কেটপ্লেসে নতুন পণ্য যোগ করুন</span>
+                </button>
+                <div id="admin-marketplace-list" class="space-y-2 pt-2">
+                    <!-- Marketplace items injected via JS -->
+                </div>
+            </div>
+
             <!-- Category-wise Data Management Section -->
             <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm space-y-4">
                 <h3 class="font-bold text-sm text-cyan-600 flex items-center space-x-2">
@@ -376,6 +421,46 @@
         </div>
     </div>
 
+    <!-- ADVERTISEMENTS MODAL (Public View) -->
+    <div id="ads-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+            <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-cyan-950 text-cyan-600 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">বিজ্ঞাপন সমূহ</h3>
+                </div>
+                <button onclick="closeAdsModal()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-800">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 flex-1 overflow-y-auto space-y-4" id="ads-container">
+                <!-- Ads loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MARKETPLACE MODAL (Public View) -->
+    <div id="marketplace-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+            <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">মার্কেটপ্লেস পণ্য</h3>
+                </div>
+                <button onclick="closeMarketplaceModal()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-800">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 flex-1 overflow-y-auto space-y-4" id="marketplace-container">
+                <!-- Marketplace items loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
     <!-- ADMIN LOGIN MODAL -->
     <div id="admin-login-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl shadow-2xl p-6 relative">
@@ -437,6 +522,68 @@
         </div>
     </div>
 
+    <!-- ADMIN ADD / EDIT AD MODAL -->
+    <div id="admin-ad-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeAddAdModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 id="ad-modal-title" class="font-bold text-lg mb-4 text-cyan-600">নতুন বিজ্ঞাপন যোগ করুন</h3>
+            <input type="hidden" id="edit-ad-id">
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">বিজ্ঞাপনের শিরোনাম *</label>
+                    <input type="text" id="ad-title" placeholder="যেমন: মেগা ডিসকাউন্ট অফার" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">বিস্তারিত বিবরণ *</label>
+                    <input type="text" id="ad-desc" placeholder="যেমন: সকল পণ্যে ২০% ছাড়" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">মোবাইল নম্বর *</label>
+                    <input type="text" id="ad-phone" placeholder="যেমন: 01711223344" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">ছবির URL অথবা আপলোড করুন *</label>
+                    <input type="text" id="ad-img" placeholder="ইমেজ URL" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 mb-1.5">
+                    <input type="file" accept="image/*" onchange="handleAdFile(event)" class="w-full text-xs text-slate-500 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-cyan-50 file:text-cyan-700 cursor-pointer">
+                </div>
+                <button onclick="saveAd()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 rounded-xl shadow-md transition mt-2">বিজ্ঞাপন সংরক্ষণ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN ADD / EDIT MARKETPLACE MODAL -->
+    <div id="admin-marketplace-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeAddMarketplaceModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 id="mp-modal-title" class="font-bold text-lg mb-4 text-emerald-600">মার্কেটপ্লেসে পণ্য যোগ করুন</h3>
+            <input type="hidden" id="edit-mp-id">
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">পণ্যের নাম *</label>
+                    <input type="text" id="mp-title" placeholder="যেমন: ব্যবহৃত বাইক (Yamaha FZ)" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">মূল্য (যেমন: ১,৫০,০০০ টাকা) *</label>
+                    <input type="text" id="mp-price" placeholder="যেমন: ১,৫০,০০০ টাকা" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">পণ্যের বিবরণ *</label>
+                    <input type="text" id="mp-desc" placeholder="যেমন: ভালো কন্ডিশন, কাগজ আপডেট" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">বিক্রেতার মোবাইল নম্বর *</label>
+                    <input type="text" id="mp-phone" placeholder="যেমন: 01711223344" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">পণ্যের ছবির URL অথবা আপলোড করুন *</label>
+                    <input type="text" id="mp-img" placeholder="ইমেজ URL" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 mb-1.5">
+                    <input type="file" accept="image/*" onchange="handleMarketplaceFile(event)" class="w-full text-xs text-slate-500 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-700 cursor-pointer">
+                </div>
+                <button onclick="saveMarketplaceItem()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md transition mt-2">পণ্য সংরক্ষণ করুন</button>
+            </div>
+        </div>
+    </div>
+
     <!-- JAVASCRIPT APP LOGIC -->
     <script>
         // --- STATE & INITIAL DATA ---
@@ -475,6 +622,21 @@
 
         let banners = JSON.parse(localStorage.getItem('site_banners')) || defaultBanners;
 
+        let defaultNotices = [
+            { id: 'n1', text: 'আমাদের ঈশ্বরদী পোর্টালে সবাইকে স্বাগতম। জরুরি প্রয়োজনে নিচের ক্যাটাগরিগুলো ব্যবহার করুন।' }
+        ];
+        let notices = JSON.parse(localStorage.getItem('site_notices')) || defaultNotices;
+
+        let defaultAds = [
+            { id: 'ad1', title: 'মেগা ডিসকাউন্ট অফার - ঈশ্বরদী ইলেকট্রনিক্স', description: 'সকল ফ্রিজ ও এসিতে ১৫% পর্যন্ত ছাড় চলছে। আজই ভিজিট করুন।', image: 'https://images.unsplash.com/photo-1555529771-835f59fc5efe?auto=format&fit=crop&w=800&q=80', phone: '01711223344' }
+        ];
+        let ads = JSON.parse(localStorage.getItem('site_ads')) || defaultAds;
+
+        let defaultMarketplace = [
+            { id: 'mp1', title: 'ব্যবহৃত বাইক বিক্রি হবে (Yamaha FZ)', price: '১,৫০,০০০ টাকা', description: 'ভালো কন্ডিশন, কাগজ আপডেট, সরাসরি দেখতে কল করুন।', image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80', phone: '01811223344' }
+        ];
+        let marketplace = JSON.parse(localStorage.getItem('site_marketplace')) || defaultMarketplace;
+
         let defaultEntries = {
             doctor: [
                 { id: 'd1', title: 'ডাঃ মোঃ আব্দুল লতিফ', subtitle: 'এমবিবিএস, এফসিপিএস (সার্জারি)', address: 'উপজেলা স্বাস্থ্য কমপ্লেক্স', phone: '01711223344', timing: 'সকাল ৯টা - দুপুর ২টা' },
@@ -504,13 +666,16 @@
         let currentActiveCategory = null;
         let currentEditEntryId = null;
         let currentBannerIndex = 0;
+        let currentEditAdId = null;
+        let currentEditMpId = null;
 
-        // --- INITIALIZATION ---
+        // --- INITIALization ---
         window.onload = function() {
             initDarkMode();
             updateAdminUIState();
             renderCategories(categories);
             renderBanners();
+            renderNoticesTicker();
             renderEmergencyList();
             setupCarouselAutoSlide();
             populateAdminCategorySelect();
@@ -605,6 +770,9 @@
             if (isAdminLoggedIn) {
                 switchTab('admin');
                 renderBannerAdminList();
+                renderAdminNotices();
+                renderAdminAds();
+                renderAdminMarketplace();
                 populateAdminCategorySelect();
             } else {
                 openAdminLoginModal();
@@ -634,6 +802,9 @@
                 
                 switchTab('admin');
                 renderBannerAdminList();
+                renderAdminNotices();
+                renderAdminAds();
+                renderAdminMarketplace();
                 populateAdminCategorySelect();
                 alert('সফলভাবে অ্যাডমিন প্যানেলে প্রবেশ করা হয়েছে!');
             } else {
@@ -647,6 +818,307 @@
             updateAdminUIState();
             switchTab('home');
             alert('অ্যাডমিন প্যানেল থেকে সফলভাবে লগআউট করা হয়েছে।');
+        }
+
+        // --- NOTICES TICKER ---
+        function renderNoticesTicker() {
+            const container = document.getElementById('notice-ticker-content');
+            if (!container) return;
+            const text = notices.map(n => n.text).join('   ***   ');
+            container.innerText = text;
+        }
+
+        function renderAdminNotices() {
+            const container = document.getElementById('admin-notice-list');
+            if (!container) return;
+            container.innerHTML = '';
+            notices.forEach((n) => {
+                const div = document.createElement('div');
+                div.className = "bg-slate-50 dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs";
+                div.innerHTML = `
+                    <span class="font-medium text-slate-700 dark:text-slate-200 flex-1 mr-2">${n.text}</span>
+                    <button onclick="deleteNotice('${n.id}')" class="bg-rose-500 hover:bg-rose-600 text-white px-2.5 py-1 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addNotice() {
+            const input = document.getElementById('new-notice-input');
+            const text = input.value.trim();
+            if (!text) return;
+            notices.push({ id: 'n_' + Date.now(), text });
+            localStorage.setItem('site_notices', JSON.stringify(notices));
+            input.value = '';
+            renderAdminNotices();
+            renderNoticesTicker();
+            alert('নোটিশ সফলভাবে যোগ করা হয়েছে!');
+        }
+
+        function deleteNotice(id) {
+            notices = notices.filter(n => n.id !== id);
+            localStorage.setItem('site_notices', JSON.stringify(notices));
+            renderAdminNotices();
+            renderNoticesTicker();
+            alert('নোটিশ মুছে ফেলা হয়েছে।');
+        }
+
+        // --- ADVERTISEMENTS MODAL & ADMIN ---
+        function openAdsModal() {
+            const container = document.getElementById('ads-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (ads.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">বর্তমানে কোনো বিজ্ঞাপন নেই</p>`;
+            } else {
+                ads.forEach(ad => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm";
+                    card.innerHTML = `
+                        ${ad.image ? `<img src="${ad.image}" class="w-full h-36 object-cover">` : ''}
+                        <div class="p-3.5 space-y-2">
+                            <h4 class="font-bold text-base text-slate-800 dark:text-white">${ad.title}</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">${ad.description}</p>
+                            <div class="flex justify-between items-center pt-2 border-t border-slate-200/60 dark:border-slate-700">
+                                <span class="text-xs font-bold text-cyan-600"><i class="fa-solid fa-phone"></i> ${ad.phone}</span>
+                                <a href="tel:${ad.phone}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">কল করুন</a>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+            document.getElementById('ads-modal').classList.remove('hidden');
+        }
+
+        function closeAdsModal() {
+            document.getElementById('ads-modal').classList.add('hidden');
+        }
+
+        function renderAdminAds() {
+            const container = document.getElementById('admin-ads-list');
+            if (!container) return;
+            container.innerHTML = '';
+            ads.forEach(ad => {
+                const div = document.createElement('div');
+                div.className = "bg-slate-50 dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs";
+                div.innerHTML = `
+                    <div>
+                        <p class="font-bold text-slate-800 dark:text-white">${ad.title}</p>
+                        <p class="text-[11px] text-slate-500">${ad.description} | ${ad.phone}</p>
+                    </div>
+                    <div class="flex space-x-1.5">
+                        <button onclick="editAd('${ad.id}')" class="bg-amber-500 text-white px-2 py-1 rounded-lg"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteAd('${ad.id}')" class="bg-rose-500 text-white px-2 py-1 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function openAddAdModal() {
+            currentEditAdId = null;
+            document.getElementById('ad-modal-title').innerText = 'নতুন বিজ্ঞাপন যোগ করুন';
+            document.getElementById('ad-title').value = '';
+            document.getElementById('ad-desc').value = '';
+            document.getElementById('ad-phone').value = '';
+            document.getElementById('ad-img').value = '';
+            document.getElementById('admin-ad-modal').classList.remove('hidden');
+        }
+
+        function closeAddAdModal() {
+            document.getElementById('admin-ad-modal').classList.add('hidden');
+        }
+
+        function handleAdFile(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('ad-img').value = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function editAd(id) {
+            const ad = ads.find(a => a.id === id);
+            if (!ad) return;
+            currentEditAdId = id;
+            document.getElementById('ad-modal-title').innerText = 'বিজ্ঞাপন সংশোধন করুন';
+            document.getElementById('ad-title').value = ad.title;
+            document.getElementById('ad-desc').value = ad.description;
+            document.getElementById('ad-phone').value = ad.phone;
+            document.getElementById('ad-img').value = ad.image;
+            document.getElementById('admin-ad-modal').classList.remove('hidden');
+        }
+
+        function saveAd() {
+            const title = document.getElementById('ad-title').value.trim();
+            const description = document.getElementById('ad-desc').value.trim();
+            const phone = document.getElementById('ad-phone').value.trim();
+            const image = document.getElementById('ad-img').value.trim();
+
+            if (!title || !phone) {
+                alert('শিরোনাম ও মোবাইল নম্বর আবশ্যক।');
+                return;
+            }
+
+            if (currentEditAdId) {
+                const idx = ads.findIndex(a => a.id === currentEditAdId);
+                if (idx !== -1) {
+                    ads[idx] = { id: currentEditAdId, title, description, image, phone };
+                }
+            } else {
+                ads.push({ id: 'ad_' + Date.now(), title, description, image, phone });
+            }
+
+            localStorage.setItem('site_ads', JSON.stringify(ads));
+            closeAddAdModal();
+            renderAdminAds();
+            alert('বিজ্ঞাপন সফলভাবে সংরক্ষণ করা হয়েছে!');
+        }
+
+        function deleteAd(id) {
+            if (confirm('বিজ্ঞাপনটি মুছে ফেলতে চান?')) {
+                ads = ads.filter(a => a.id !== id);
+                localStorage.setItem('site_ads', JSON.stringify(ads));
+                renderAdminAds();
+                alert('বিজ্ঞাপন মুছে ফেলা হয়েছে।');
+            }
+        }
+
+        // --- MARKETPLACE MODAL & ADMIN ---
+        function openMarketplaceModal() {
+            const container = document.getElementById('marketplace-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (marketplace.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">মার্কেটপ্লেসে বর্তমানে কোনো পণ্য নেই</p>`;
+            } else {
+                marketplace.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm";
+                    card.innerHTML = `
+                        ${item.image ? `<img src="${item.image}" class="w-full h-40 object-cover">` : ''}
+                        <div class="p-3.5 space-y-2">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-bold text-base text-slate-800 dark:text-white">${item.title}</h4>
+                                <span class="bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-lg">${item.price}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300">${item.description}</p>
+                            <div class="flex justify-between items-center pt-2 border-t border-slate-200/60 dark:border-slate-700">
+                                <span class="text-xs font-bold text-emerald-600"><i class="fa-solid fa-phone"></i> ${item.phone}</span>
+                                <a href="tel:${item.phone}" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">কল করুন</a>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+            document.getElementById('marketplace-modal').classList.remove('hidden');
+        }
+
+        function closeMarketplaceModal() {
+            document.getElementById('marketplace-modal').classList.add('hidden');
+        }
+
+        function renderAdminMarketplace() {
+            const container = document.getElementById('admin-marketplace-list');
+            if (!container) return;
+            container.innerHTML = '';
+            marketplace.forEach(item => {
+                const div = document.createElement('div');
+                div.className = "bg-slate-50 dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs";
+                div.innerHTML = `
+                    <div>
+                        <p class="font-bold text-slate-800 dark:text-white">${item.title} <span class="text-emerald-600 font-semibold">(${item.price})</span></p>
+                        <p class="text-[11px] text-slate-500">${item.description} | ${item.phone}</p>
+                    </div>
+                    <div class="flex space-x-1.5">
+                        <button onclick="editMarketplace('${item.id}')" class="bg-amber-500 text-white px-2 py-1 rounded-lg"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteMarketplace('${item.id}')" class="bg-rose-500 text-white px-2 py-1 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function openAddMarketplaceModal() {
+            currentEditMpId = null;
+            document.getElementById('mp-modal-title').innerText = 'মার্কেটপ্লেসে নতুন পণ্য যোগ করুন';
+            document.getElementById('mp-title').value = '';
+            document.getElementById('mp-price').value = '';
+            document.getElementById('mp-desc').value = '';
+            document.getElementById('mp-phone').value = '';
+            document.getElementById('mp-img').value = '';
+            document.getElementById('admin-marketplace-modal').classList.remove('hidden');
+        }
+
+        function closeAddMarketplaceModal() {
+            document.getElementById('admin-marketplace-modal').classList.add('hidden');
+        }
+
+        function handleMarketplaceFile(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('mp-img').value = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function editMarketplace(id) {
+            const item = marketplace.find(i => i.id === id);
+            if (!item) return;
+            currentEditMpId = id;
+            document.getElementById('mp-modal-title').innerText = 'পণ্যের তথ্য সংশোধন করুন';
+            document.getElementById('mp-title').value = item.title;
+            document.getElementById('mp-price').value = item.price;
+            document.getElementById('mp-desc').value = item.description;
+            document.getElementById('mp-phone').value = item.phone;
+            document.getElementById('mp-img').value = item.image;
+            document.getElementById('admin-marketplace-modal').classList.remove('hidden');
+        }
+
+        function saveMarketplaceItem() {
+            const title = document.getElementById('mp-title').value.trim();
+            const price = document.getElementById('mp-price').value.trim();
+            const description = document.getElementById('mp-desc').value.trim();
+            const phone = document.getElementById('mp-phone').value.trim();
+            const image = document.getElementById('mp-img').value.trim();
+
+            if (!title || !price || !phone) {
+                alert('পণ্যের নাম, মূল্য ও মোবাইল নম্বর আবশ্যক।');
+                return;
+            }
+
+            if (currentEditMpId) {
+                const idx = marketplace.findIndex(i => i.id === currentEditMpId);
+                if (idx !== -1) {
+                    marketplace[idx] = { id: currentEditMpId, title, price, description, image, phone };
+                }
+            } else {
+                marketplace.push({ id: 'mp_' + Date.now(), title, price, description, image, phone });
+            }
+
+            localStorage.setItem('site_marketplace', JSON.stringify(marketplace));
+            closeAddMarketplaceModal();
+            renderAdminMarketplace();
+            alert('পণ্য সফলভাবে সংরক্ষণ করা হয়েছে!');
+        }
+
+        function deleteMarketplace(id) {
+            if (confirm('পণ্যটি মুছে ফেলতে চান?')) {
+                marketplace = marketplace.filter(i => i.id !== id);
+                localStorage.setItem('site_marketplace', JSON.stringify(marketplace));
+                renderAdminMarketplace();
+                alert('পণ্য মুছে ফেলা হয়েছে।');
+            }
         }
 
         // --- RENDER CATEGORIES ---
@@ -861,7 +1333,7 @@
             });
         }
 
-        // --- ADMIN BANNER & CATEGORY DATA MANAGEMENT ---
+        // --- ADMIN BANNER MANAGEMENT ---
         function renderBannerAdminList() {
             const container = document.getElementById('banner-admin-list');
             if (!container) return;
@@ -905,6 +1377,7 @@
             alert('ব্যানার সফলভাবে আপডেট করা হয়েছে!');
         }
 
+        // --- CATEGORY MANAGEMENT ---
         function populateAdminCategorySelect() {
             const select = document.getElementById('admin-category-select');
             if (!select) return;
@@ -1036,10 +1509,6 @@
                 renderEmergencyList();
                 alert('তথ্য সফলভাবে মুছে ফেলা হয়েছে।');
             }
-        }
-
-        function showQuickModal(title) {
-            alert(`${title} সেবার আপডেট শীঘ্রই আসছে।`);
         }
     </script>
 </body>
