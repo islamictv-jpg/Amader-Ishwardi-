@@ -127,7 +127,7 @@ fun DrawerContent(
             title = { Text("অ্যাডমিন প্যানেল প্রবেশ") },
             text = {
                 Column {
-                    Text("পাসওয়ার্ড দিন (admin123):")
+                    Text("গোপন পাসওয়ার্ড দিয়ে প্রবেশ করুন:")
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(
                         value = passwordInput,
@@ -135,7 +135,7 @@ fun DrawerContent(
                         visualTransformation = PasswordVisualTransformation(),
                         singleLine = true,
                         isError = loginError,
-                        placeholder = { Text("পাসওয়ার্ড") }
+                        placeholder = { Text("পাসওয়ার্ড লিখুন...") }
                     )
                     if (loginError) {
                         Spacer(modifier = Modifier.height(4.dp))
@@ -145,7 +145,7 @@ fun DrawerContent(
             },
             confirmButton = {
                 Button(onClick = {
-                    if (passwordInput == "admin123") {
+                    if (passwordInput == "256%ABir@") {
                         showAdminPassDialog = false
                         passwordInput = ""
                         onCloseDrawer()
