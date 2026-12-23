@@ -132,7 +132,7 @@
                 <i class="fa-solid fa-user-shield"></i>
                 <span id="sidebar-admin-btn-text">অ্যাডমিন প্যানেল</span>
             </button>
-            <p class="text-[10px] text-slate-400 text-center mt-2">CREATE By ABIR</p>
+            <p id="sidebar-dev-credit" class="text-[10px] text-slate-400 text-center mt-2">CREATE By ABIR</p>
         </div>
     </aside>
 
@@ -146,7 +146,7 @@
             <div class="bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-100 dark:border-cyan-900/50 rounded-xl p-2.5 flex items-center overflow-hidden shadow-sm">
                 <div class="bg-cyan-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 flex items-center space-x-1 shadow-sm">
                     <i class="fa-solid fa-bullhorn text-[10px]"></i>
-                    <span>নোটিশ</span>
+                    <span id="lbl-notice-badge">নোটিশ</span>
                 </div>
                 <div class="overflow-hidden whitespace-nowrap ml-3 relative flex-1">
                     <div id="notice-ticker-content" class="animate-marquee text-xs font-medium text-slate-700 dark:text-cyan-200">
@@ -168,15 +168,15 @@
             <div class="grid grid-cols-3 gap-2.5">
                 <button onclick="openAdsModal()" class="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 rounded-2xl py-2.5 px-3 flex items-center justify-center space-x-2 shadow-sm hover:border-cyan-500 transition">
                     <i class="fa-solid fa-bullhorn text-cyan-600 text-sm"></i>
-                    <span class="text-xs font-semibold">বিজ্ঞাপন</span>
+                    <span id="lbl-ads" class="text-xs font-semibold">বিজ্ঞাপন</span>
                 </button>
                 <button onclick="openMarketplaceModal()" class="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 rounded-2xl py-2.5 px-3 flex items-center justify-center space-x-2 shadow-sm hover:border-emerald-500 transition">
                     <i class="fa-solid fa-store text-emerald-600 text-sm"></i>
-                    <span class="text-xs font-semibold">মার্কেটপ্লেস</span>
+                    <span id="lbl-mp" class="text-xs font-semibold">মার্কেটপ্লেস</span>
                 </button>
                 <button onclick="switchTab('emergency')" class="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 rounded-2xl py-2.5 px-3 flex items-center justify-center space-x-2 shadow-sm hover:border-rose-500 transition">
                     <i class="fa-solid fa-phone text-rose-600 text-sm"></i>
-                    <span class="text-xs font-semibold">জরুরি কল</span>
+                    <span id="lbl-emg-call" class="text-xs font-semibold">জরুরি কল</span>
                 </button>
             </div>
 
@@ -191,7 +191,7 @@
 
             <!-- CATEGORY HEADER -->
             <div class="flex items-center justify-between pt-1">
-                <h2 class="text-base font-bold text-slate-800 dark:text-white">ক্যাটাগরি সমূহ</h2>
+                <h2 id="lbl-categories" class="text-base font-bold text-slate-800 dark:text-white">ক্যাটাগরি সমূহ</h2>
                 <span id="category-count" class="text-xs font-medium text-cyan-600 dark:text-cyan-400">সকল (২১)</span>
             </div>
 
@@ -202,22 +202,22 @@
 
             <!-- FOOTER CREDIT -->
             <div class="pt-6 text-center border-t border-slate-200 dark:border-slate-800">
-                <p class="text-sm font-bold text-cyan-600 dark:text-cyan-400">CREATE By ABIR</p>
-                <p class="text-xs text-slate-400 mt-1">© ২০২৬ আমাদের ঈশ্বরদী পোর্টাল। সর্বস্বত্ব সংরক্ষিত।</p>
+                <p id="footer-dev-credit" class="text-sm font-bold text-cyan-600 dark:text-cyan-400">CREATE By ABIR</p>
+                <p id="footer-copyright" class="text-xs text-slate-400 mt-1">© ২০২৬ আমাদের ঈশ্বরদী পোর্টাল। সর্বস্বত্ব সংরক্ষিত।</p>
             </div>
         </div>
 
         <!-- TAB CONTENT: EMERGENCY -->
         <div id="tab-emergency" class="space-y-4 hidden">
             <div class="flex items-center justify-between mb-2">
-                <h2 class="text-lg font-bold text-slate-800 dark:text-white flex items-center space-x-2">
+                <h2 id="lbl-emergency-title" class="text-lg font-bold text-slate-800 dark:text-white flex items-center space-x-2">
                     <i class="fa-solid fa-phone-volume text-rose-500"></i>
                     <span>জরুরি সেবা ও হটলাইন</span>
                 </h2>
             </div>
             <div class="bg-rose-50 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/50 rounded-2xl p-4 flex items-center space-x-3">
                 <i class="fa-solid fa-triangle-exclamation text-rose-500 text-xl"></i>
-                <p class="text-xs text-rose-700 dark:text-rose-300 font-medium">যেকোনো বিপদে পুলিশ, ফায়ার সার্ভিস বা অ্যাম্বুলেন্সের সাহায্য নিতে সরাসরি কল করুন।</p>
+                <p id="lbl-emergency-desc" class="text-xs text-rose-700 dark:text-rose-300 font-medium">যেকোনো বিপদে পুলিশ, ফায়ার সার্ভিস বা অ্যাম্বুলেন্সের সাহায্য নিতে সরাসরি কল করুন।</p>
             </div>
             <div id="emergency-list" class="space-y-3">
                 <!-- Rendered dynamically -->
@@ -226,7 +226,7 @@
 
         <!-- TAB CONTENT: DEDICATED SEARCH -->
         <div id="tab-search" class="space-y-4 hidden">
-            <h2 class="text-lg font-bold text-slate-800 dark:text-white flex items-center space-x-2 mb-2">
+            <h2 id="lbl-search-title" class="text-lg font-bold text-slate-800 dark:text-white flex items-center space-x-2 mb-2">
                 <i class="fa-solid fa-search text-cyan-600"></i>
                 <span>সার্চ করুন</span>
             </h2>
@@ -235,25 +235,25 @@
                 <i class="fa-solid fa-search absolute left-4 top-4 text-slate-400"></i>
             </div>
             <div id="tab-search-results" class="space-y-3 pt-2">
-                <p class="text-xs text-slate-400 text-center py-8">অনুসন্ধান করতে উপরে লিখুন</p>
+                <p id="lbl-search-prompt" class="text-xs text-slate-400 text-center py-8">অনুসন্ধান করতে উপরে লিখুন</p>
             </div>
         </div>
 
         <!-- TAB CONTENT: AREA INFO -->
         <div id="tab-area" class="space-y-4 hidden">
-            <h2 class="text-lg font-bold text-slate-800 dark:text-white flex items-center space-x-2 mb-2">
+            <h2 id="lbl-area-title" class="text-lg font-bold text-slate-800 dark:text-white flex items-center space-x-2 mb-2">
                 <i class="fa-solid fa-landmark text-amber-500"></i>
                 <span>উপজেলা ও এলাকা পরিচিতি</span>
             </h2>
             <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 shadow-sm space-y-3">
-                <h3 class="font-bold text-cyan-600 text-base">ঈশ্বরদী উপজেলা পরিচিতি</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <h3 id="lbl-area-h1" class="font-bold text-cyan-600 text-base">ঈশ্বরদী উপজেলা পরিচিতি</h3>
+                <p id="lbl-area-p1" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     ঈশ্বরদী বাংলাদেশের পাবনা জেলার অন্তর্গত একটি গুরুত্বপূর্ণ উপজেলা ও বাণিজ্যকেন্দ্র। এটি দেশের বৃহত্তম রেলওয়ে জংশন এবং ঐতিহাসিক হার্ডিঞ্জ ব্রিজের জন্য বিশ্বজুড়ে পরিচিত। রূপপুর পারমাণবিক বিদ্যুৎ কেন্দ্র এই উপজেলায় অবস্থিত হওয়ায় এর অর্থনৈতিক ও কৌশলগত গুরুত্ব অপরিসীম।
                 </p>
             </div>
             <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 shadow-sm space-y-3">
-                <h3 class="font-bold text-cyan-600 text-base">প্রশাসনিক এলাকা ও যোগাযোগ</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <h3 id="lbl-area-h2" class="font-bold text-cyan-600 text-base">প্রশাসনিক এলাকা ও যোগাযোগ</h3>
+                <p id="lbl-area-p2" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     ঈশ্বরদী উপজেলা ১টি পৌরসভা এবং ৭টি ইউনিয়নের সমন্বয়ে গঠিত। ঈশ্বরদী রেলওয়ে জংশন দেশের উত্তর ও দক্ষিণবঙ্গের সাথে ঢাকাকে সংযুক্ত করেছে। এছাড়া পাকশীতে লালন শাহ সেতু যোগাযোগের ক্ষেত্রে বিপ্লব এনেছে।
                 </p>
             </div>
@@ -272,19 +272,19 @@
                     <i class="fa-solid fa-city"></i>
                 </div>
                 <div>
-                    <h2 class="text-lg font-bold">আমাদের ঈশ্বরদী</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">সংস্করণ ১.০.০</p>
+                    <h2 id="profile-app-title" class="text-lg font-bold">আমাদের ঈশ্বরদী</h2>
+                    <p id="profile-version" class="text-xs text-slate-500 mt-0.5">সংস্করণ ১.০.০</p>
                 </div>
 
                 <div class="w-full border-t border-slate-100 dark:border-slate-700/80 pt-4 flex flex-col items-center space-y-2">
-                    <!-- Developer Photo Avatar -->
-                    <div class="w-24 h-24 rounded-full overflow-hidden shadow-md border-2 border-cyan-500 mb-1">
-                        <img src="public/assets/aistudio/IMG-20260808-WA0031_70b5a0e6.jpg" alt="Developer Abir" class="w-full h-full object-cover">
+                    <!-- Developer Photo Avatar (Dynamic) -->
+                    <div class="w-24 h-24 rounded-full overflow-hidden shadow-md border-2 border-cyan-500 mb-1 bg-slate-100">
+                        <img id="profile-dev-img" src="" alt="Developer" class="w-full h-full object-cover">
                     </div>
-                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">CREATOR / DEVELOPER</p>
-                    <p class="text-xl font-bold text-cyan-600 dark:text-cyan-400">ABIR</p>
-                    <p class="text-xs font-bold text-slate-700 dark:text-slate-300">CREATE By ABIR</p>
-                    <p class="text-xs text-slate-500 mt-1">স্থানীয় জনগণের সুবিধার্থে তৈরি ডিজিটাল ইনফরমেশন পোর্টাল।</p>
+                    <p id="profile-dev-label" class="text-xs font-semibold text-slate-400 uppercase tracking-wider">CREATOR / DEVELOPER</p>
+                    <p id="profile-dev-name" class="text-xl font-bold text-cyan-600 dark:text-cyan-400">ABIR</p>
+                    <p id="profile-dev-subtitle" class="text-xs font-bold text-slate-700 dark:text-slate-300">CREATE By ABIR</p>
+                    <p id="profile-dev-bio" class="text-xs text-slate-500 mt-1">স্থানীয় জনগণের সুবিধার্থে তৈরি ডিজিটাল ইনফরমেশন পোর্টাল।</p>
                 </div>
             </div>
         </div>
@@ -313,6 +313,22 @@
                 <button onclick="saveBanners()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl shadow transition">
                     ব্যানার পরিবর্তন সংরক্ষণ করুন
                 </button>
+            </div>
+
+            <!-- Developer Info & Photo Management Section -->
+            <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm space-y-3">
+                <h3 class="font-bold text-sm text-cyan-600 flex items-center space-x-2">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>ডেভেলপার তথ্য ও ছবি ম্যানেজমেন্ট</span>
+                </h3>
+                <input type="text" id="dev-name" placeholder="ডেভেলপারের নাম (যেমন: ABIR)" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2">
+                <input type="text" id="dev-sub" placeholder="সাবটাইটেল (যেমন: CREATE By ABIR)" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2">
+                <div>
+                    <label class="block text-[11px] text-slate-400 mb-1">ডেভেলপারের ছবি URL অথবা ডিভাইস থেকে আপলোড করুন:</label>
+                    <input type="text" id="dev-photo" placeholder="ছবির URL" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2 mb-1.5">
+                    <input type="file" accept="image/*" onchange="handleDevFile(event)" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-cyan-50 file:text-cyan-700 hover:file:bg-cyan-100 cursor-pointer">
+                </div>
+                <button onclick="saveDeveloperInfo()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold py-2.5 rounded-xl shadow transition">ডেভেলপার তথ্য সংরক্ষণ করুন</button>
             </div>
 
             <!-- Notice Board Management Section -->
@@ -388,23 +404,23 @@
     <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 z-30 px-2 py-1 flex justify-around items-center shadow-lg">
         <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center py-1.5 px-3 rounded-xl text-cyan-600 dark:text-cyan-400 transition">
             <i class="fa-solid fa-house text-lg"></i>
-            <span class="text-[10px] font-semibold mt-0.5">হোম</span>
+            <span id="lbl-home" class="text-[10px] font-semibold mt-0.5">হোম</span>
         </button>
         <button onclick="switchTab('emergency')" id="nav-emergency" class="flex flex-col items-center py-1.5 px-3 rounded-xl text-slate-500 hover:text-cyan-600 transition">
             <i class="fa-solid fa-phone-volume text-lg"></i>
-            <span class="text-[10px] font-semibold mt-0.5">জরুরি</span>
+            <span id="lbl-emergency" class="text-[10px] font-semibold mt-0.5">জরুরি</span>
         </button>
         <button onclick="switchTab('search')" id="nav-search" class="flex flex-col items-center py-1.5 px-3 rounded-xl text-slate-500 hover:text-cyan-600 transition">
             <i class="fa-solid fa-search text-lg"></i>
-            <span class="text-[10px] font-semibold mt-0.5">সার্চ</span>
+            <span id="lbl-search" class="text-[10px] font-semibold mt-0.5">সার্চ</span>
         </button>
         <button onclick="switchTab('area')" id="nav-area" class="flex flex-col items-center py-1.5 px-3 rounded-xl text-slate-500 hover:text-cyan-600 transition">
             <i class="fa-solid fa-landmark text-lg"></i>
-            <span class="text-[10px] font-semibold mt-0.5">উপজেলা</span>
+            <span id="lbl-area" class="text-[10px] font-semibold mt-0.5">উপজেলা</span>
         </button>
         <button onclick="switchTab('profile')" id="nav-profile" class="flex flex-col items-center py-1.5 px-3 rounded-xl text-slate-500 hover:text-cyan-600 transition">
             <i class="fa-solid fa-user text-lg"></i>
-            <span class="text-[10px] font-semibold mt-0.5">প্রোফাইল</span>
+            <span id="lbl-profile" class="text-[10px] font-semibold mt-0.5">প্রোফাইল</span>
         </button>
     </nav>
 
@@ -434,7 +450,7 @@
                     <div class="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-cyan-950 text-cyan-600 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-bullhorn"></i>
                     </div>
-                    <h3 class="font-bold text-lg">বিজ্ঞাপন সমূহ</h3>
+                    <h3 id="lbl-ads-modal-title" class="font-bold text-lg">বিজ্ঞাপন সমূহ</h3>
                 </div>
                 <button onclick="closeAdsModal()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-800">
                     <i class="fa-solid fa-xmark"></i>
@@ -454,7 +470,7 @@
                     <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center text-lg">
                         <i class="fa-solid fa-store"></i>
                     </div>
-                    <h3 class="font-bold text-lg">মার্কেটপ্লেস পণ্য</h3>
+                    <h3 id="lbl-mp-modal-title" class="font-bold text-lg">মার্কেটপ্লেস পণ্য</h3>
                 </div>
                 <button onclick="closeMarketplaceModal()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-800">
                     <i class="fa-solid fa-xmark"></i>
@@ -596,33 +612,33 @@
         let currentLang = localStorage.getItem('currentLang') || 'bn';
 
         let categories = [
-            { id: 'doctor', title: 'ডাক্তার', icon: 'fa-user-doctor' },
-            { id: 'hospital', title: 'হাসপাতাল', icon: 'fa-hospital' },
-            { id: 'diagnostic', title: 'ডায়াগনস্টিক', icon: 'fa-microscope' },
-            { id: 'pharmacy', title: 'ফার্মেসি', icon: 'fa-pills' },
-            { id: 'blood', title: 'রক্তদাতা / ব্লাড ব্যাংক', icon: 'fa-droplet' },
-            { id: 'ambulance', title: 'অ্যাম্বুলেন্স', icon: 'fa-truck-medical' },
-            { id: 'fire', title: 'ফায়ার সার্ভিস', icon: 'fa-fire-extinguisher' },
-            { id: 'police', title: 'থানা-পুলিশ', icon: 'fa-shield-halved' },
-            { id: 'bus', title: 'বাসের সময়সূচি', icon: 'fa-bus' },
-            { id: 'train', title: 'ট্রেনের সময়সূচি', icon: 'fa-train' },
-            { id: 'car', title: 'গাড়ি ভাড়া', icon: 'fa-car' },
-            { id: 'courier', title: 'কুরিয়ার সার্ভিস', icon: 'fa-box' },
-            { id: 'tourist', title: 'দর্শনীয় স্থান', icon: 'fa-image-portrait' },
-            { id: 'education', title: 'শিক্ষা প্রতিষ্ঠান', icon: 'fa-graduation-cap' },
-            { id: 'tuition', title: 'টিউশন সেবা', icon: 'fa-book-open' },
-            { id: 'lawyer', title: 'আইনজীবী', icon: 'fa-scale-balanced' },
-            { id: 'job', title: 'চাকরি', icon: 'fa-briefcase' },
-            { id: 'buysell', title: 'ক্রয়-বিক্রয়', icon: 'fa-store' },
-            { id: 'tolet', title: 'বাসা ভাড়া', icon: 'fa-house-chimney' },
-            { id: 'hotel', title: 'হোটেল ও রেস্টুরেন্ট', icon: 'fa-utensils' },
-            { id: 'history', title: 'ইতিহাস ও ঐতিহ্য', icon: 'fa-landmark' }
+            { id: 'doctor', title: 'ডাক্তার', titleEn: 'Doctor', icon: 'fa-user-doctor' },
+            { id: 'hospital', title: 'হাসপাতাল', titleEn: 'Hospital', icon: 'fa-hospital' },
+            { id: 'diagnostic', title: 'ডায়াগনস্টিক', titleEn: 'Diagnostic', icon: 'fa-microscope' },
+            { id: 'pharmacy', title: 'ফার্মেসি', titleEn: 'Pharmacy', icon: 'fa-pills' },
+            { id: 'blood', title: 'রক্তদাতা / ব্লাড ব্যাংক', titleEn: 'Blood Bank', icon: 'fa-droplet' },
+            { id: 'ambulance', title: 'অ্যাম্বুলেন্স', titleEn: 'Ambulance', icon: 'fa-truck-medical' },
+            { id: 'fire', title: 'ফায়ার সার্ভিস', titleEn: 'Fire Service', icon: 'fa-fire-extinguisher' },
+            { id: 'police', title: 'থানা-পুলিশ', titleEn: 'Police', icon: 'fa-shield-halved' },
+            { id: 'bus', title: 'বাসের সময়সূচি', titleEn: 'Bus Schedule', icon: 'fa-bus' },
+            { id: 'train', title: 'ট্রেনের সময়সূচি', titleEn: 'Train Schedule', icon: 'fa-train' },
+            { id: 'car', title: 'গাড়ি ভাড়া', titleEn: 'Rent a Car', icon: 'fa-car' },
+            { id: 'courier', title: 'কুরিয়ার সার্ভিস', titleEn: 'Courier', icon: 'fa-box' },
+            { id: 'tourist', title: 'দর্শনীয় স্থান', titleEn: 'Tourist Spots', icon: 'fa-image-portrait' },
+            { id: 'education', title: 'শিক্ষা প্রতিষ্ঠান', titleEn: 'Education', icon: 'fa-graduation-cap' },
+            { id: 'tuition', title: 'টিউশন সেবা', titleEn: 'Tuition', icon: 'fa-book-open' },
+            { id: 'lawyer', title: 'আইনজীবী', titleEn: 'Lawyer', icon: 'fa-scale-balanced' },
+            { id: 'job', title: 'চাকরি', titleEn: 'Jobs', icon: 'fa-briefcase' },
+            { id: 'buysell', title: 'ক্রয়-বিক্রয়', titleEn: 'Buy & Sell', icon: 'fa-store' },
+            { id: 'tolet', title: 'বাসা ভাড়া', titleEn: 'To-Let', icon: 'fa-house-chimney' },
+            { id: 'hotel', title: 'হোটেল ও রেস্টুরেন্ট', titleEn: 'Hotel & Rest.', icon: 'fa-utensils' },
+            { id: 'history', title: 'ইতিহাস ও ঐতিহ্য', titleEn: 'History', icon: 'fa-landmark' }
         ];
 
         let defaultBanners = [
-            { title: 'ঐতিহাসিক হার্ডিঞ্জ ব্রিজ', subtitle: 'ঈশ্বরদীর গৌরব ও ঐতিহ্য', img: 'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=800&q=80' },
-            { title: 'লালন শাহ সেতু', subtitle: 'পদ্মা নদীর ওপর সুন্দর সংযোগ', img: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80' },
-            { title: 'ঈশ্বরদী ইক্ষু গবেষণা ইনস্টিটিউট', subtitle: 'কৃষি উন্নয়নের কেন্দ্রবিন্দু', img: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=80' }
+            { title: 'ঐতিহাসিক হার্ডিঞ্জ ব্রিজ', titleEn: 'Historic Hardinge Bridge', subtitle: 'ঈশ্বরদীর গৌরব ও ঐতিহ্য', subtitleEn: 'Pride and Heritage of Ishwardi', img: 'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=800&q=80' },
+            { title: 'লালন শাহ সেতু', titleEn: 'Lalon Shah Bridge', subtitle: 'পদ্মা নদীর ওপর সুন্দর সংযোগ', subtitleEn: 'Beautiful connection over Padma river', img: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80' },
+            { title: 'ঈশ্বরদী ইক্ষু গবেষণা ইনস্টিটিউট', titleEn: 'Ishwardi Sugarcane Research Institute', subtitle: 'কৃষি উন্নয়নের কেন্দ্রবিন্দু', subtitleEn: 'Hub of agricultural development', img: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=80' }
         ];
 
         let banners = JSON.parse(localStorage.getItem('site_banners')) || defaultBanners;
@@ -641,6 +657,14 @@
             { id: 'mp1', title: 'ব্যবহৃত বাইক বিক্রি হবে (Yamaha FZ)', price: '১,৫০,০০০ টাকা', description: 'ভালো কন্ডিশন, কাগজ আপডেট, সরাসরি দেখতে কল করুন।', image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80', phone: '01811223344' }
         ];
         let marketplace = JSON.parse(localStorage.getItem('site_marketplace')) || defaultMarketplace;
+
+        let defaultDeveloper = {
+            name: 'ABIR',
+            subtitle: 'CREATE By ABIR',
+            photo: 'public/assets/aistudio/IMG-20260808-WA0031_70b5a0e6.jpg',
+            bio: 'স্থানীয় জনগণের সুবিধার্থে তৈরি ডিজিটাল ইনফরমেশন পোর্টাল।'
+        };
+        let developerInfo = JSON.parse(localStorage.getItem('site_developer')) || defaultDeveloper;
 
         let defaultEntries = {
             doctor: [
@@ -674,7 +698,71 @@
         let currentEditAdId = null;
         let currentEditMpId = null;
 
-        // --- INITIALization ---
+        // --- TRANSLATION DICTIONARY ---
+        const dict = {
+            bn: {
+                appTitle: 'আমাদের ঈশ্বরদী',
+                navHome: 'হোম',
+                navEmergency: 'জরুরি',
+                navSearch: 'সার্চ',
+                navArea: 'উপজেলা',
+                navProfile: 'প্রোফাইল',
+                noticeLabel: 'নোটিশ',
+                searchPlaceholder: 'এখানে খুঁজুন... (ডাক্তার, হাসপাতাল, বাস ইত্যাদি)',
+                adsBtn: 'বিজ্ঞাপন',
+                marketplaceBtn: 'মার্কেটপ্লেস',
+                emergencyBtn: 'জরুরি কল',
+                categoriesHeader: 'ক্যাটাগরি সমূহ',
+                allCount: 'সকল (২১)',
+                adminBtn: 'অ্যাডমিন',
+                emgTitle: 'জরুরি সেবা ও হটলাইন',
+                emgDesc: 'যেকোনো বিপদে পুলিশ, ফায়ার সার্ভিস বা অ্যাম্বুলেন্সের সাহায্য নিতে সরাসরি কল করুন।',
+                searchTitle: 'সার্চ করুন',
+                searchPrompt: 'অনুসন্ধান করতে উপরে লিখুন',
+                areaTitle: 'উপজেলা ও এলাকা পরিচিতি',
+                areaH1: 'ঈশ্বরদী উপজেলা পরিচিতি',
+                areaP1: 'ঈশ্বরদী বাংলাদেশের পাবনা জেলার অন্তর্গত একটি গুরুত্বপূর্ণ উপজেলা ও বাণিজ্যকেন্দ্র। এটি দেশের বৃহত্তম রেলওয়ে জংশন এবং ঐতিহাসিক হার্ডিঞ্জ ব্রিজের জন্য বিশ্বজুড়ে পরিচিত। রূপপুর পারমাণবিক বিদ্যুৎ কেন্দ্র এই উপজেলায় অবস্থিত হওয়ায় এর অর্থনৈতিক ও কৌশলগত গুরুত্ব অপরিসীম।',
+                areaH2: 'প্রশাসনিক এলাকা ও যোগাযোগ',
+                areaP2: 'ঈশ্বরদী উপজেলা ১টি পৌরসভা এবং ৭টি ইউনিয়নের সমন্বয়ে গঠিত। ঈশ্বরদী রেলওয়ে জংশন দেশের উত্তর ও দক্ষিণবঙ্গের সাথে ঢাকাকে সংযুক্ত করেছে। এছাড়া পাকশীতে লালন শাহ সেতু যোগাযোগের ক্ষেত্রে বিপ্লব এনেছে।',
+                profileAppTitle: 'আমাদের ঈশ্বরদী',
+                profileVersion: 'সংস্করণ ১.০.০',
+                creatorLabel: 'CREATOR / DEVELOPER',
+                bioText: 'স্থানীয় জনগণের সুবিধার্থে তৈরি ডিজিটাল ইনফরমেশন পোর্টাল।',
+                footerCopyright: '© ২০২৬ আমাদের ঈশ্বরদী পোর্টাল। সর্বস্বত্ব সংরক্ষিত।'
+            },
+            en: {
+                appTitle: 'Our Ishwardi',
+                navHome: 'Home',
+                navEmergency: 'Emergency',
+                navSearch: 'Search',
+                navArea: 'Upazila',
+                navProfile: 'Profile',
+                noticeLabel: 'Notice',
+                searchPlaceholder: 'Search here... (Doctor, Hospital, Bus, etc.)',
+                adsBtn: 'Ads',
+                marketplaceBtn: 'Marketplace',
+                emergencyBtn: 'Emergency Call',
+                categoriesHeader: 'Categories',
+                allCount: 'All (21)',
+                adminBtn: 'Admin',
+                emgTitle: 'Emergency Services & Hotlines',
+                emgDesc: 'Call directly for police, fire service, or ambulance assistance in any emergency.',
+                searchTitle: 'Search Services',
+                searchPrompt: 'Type above to search',
+                areaTitle: 'Upazila & Area Information',
+                areaH1: 'About Ishwardi Upazila',
+                areaP1: 'Ishwardi is an important upazila and commercial center of Pabna district in Bangladesh. It is world-famous for the country\'s largest railway junction and the historic Hardinge Bridge. Rooppur Nuclear Power Plant is located here.',
+                areaH2: 'Administrative Area & Communication',
+                areaP2: 'Ishwardi Upazila consists of 1 municipality and 7 unions. The railway junction connects northern and southern districts with Dhaka, and Lalon Shah Bridge revolutionized communication.',
+                profileAppTitle: 'Our Ishwardi',
+                profileVersion: 'Version 1.0.0',
+                creatorLabel: 'CREATOR / DEVELOPER',
+                bioText: 'A digital information portal built for local citizens.',
+                footerCopyright: '© 2026 Our Ishwardi Portal. All rights reserved.'
+            }
+        };
+
+        // --- INITIALIZATION ---
         window.onload = function() {
             initDarkMode();
             updateAdminUIState();
@@ -682,8 +770,10 @@
             renderBanners();
             renderNoticesTicker();
             renderEmergencyList();
+            renderProfileDeveloper();
             setupCarouselAutoSlide();
             populateAdminCategorySelect();
+            updateTranslations();
         };
 
         function updateAdminUIState() {
@@ -694,13 +784,13 @@
             if (isAdminLoggedIn) {
                 if (adminBadge) adminBadge.classList.remove('hidden');
                 if (adminBadge) adminBadge.classList.add('flex');
-                if (sidebarBtn) sidebarBtn.innerText = 'অ্যাডমিন প্যানেল';
-                if (profileBtn) profileBtn.innerText = 'অ্যাডমিন প্যানেল';
+                if (sidebarBtn) sidebarBtn.innerText = currentLang === 'bn' ? 'অ্যাডমিন প্যানেল' : 'Admin Panel';
+                if (profileBtn) profileBtn.innerText = dict[currentLang].adminBtn;
             } else {
                 if (adminBadge) adminBadge.classList.add('hidden');
                 if (adminBadge) adminBadge.classList.remove('flex');
-                if (sidebarBtn) sidebarBtn.innerText = 'অ্যাডমিন প্যানেল লগইন';
-                if (profileBtn) profileBtn.innerText = 'অ্যাডমিন প্যানেল লগইন';
+                if (sidebarBtn) sidebarBtn.innerText = currentLang === 'bn' ? 'অ্যাডমিন প্যানেল লগইন' : 'Admin Login';
+                if (profileBtn) profileBtn.innerText = dict[currentLang].adminBtn;
             }
         }
 
@@ -728,16 +818,67 @@
         function toggleLanguage() {
             currentLang = currentLang === 'bn' ? 'en' : 'bn';
             localStorage.setItem('currentLang', currentLang);
-            document.getElementById('lang-btn').innerText = currentLang === 'bn' ? 'EN' : 'বাং';
             updateTranslations();
         }
 
         function updateTranslations() {
-            const translations = {
-                bn: { title: 'আমাদের ঈশ্বরদী' },
-                en: { title: 'Our Ishwardi' }
-            };
-            document.getElementById('app-title-text').innerText = translations[currentLang].title;
+            const t = dict[currentLang];
+            document.getElementById('app-title-text').innerText = t.appTitle;
+            document.getElementById('lang-btn').innerText = currentLang === 'bn' ? 'EN' : 'বাং';
+            
+            // Nav labels
+            document.getElementById('lbl-home').innerText = t.navHome;
+            document.getElementById('lbl-emergency').innerText = t.navEmergency;
+            document.getElementById('lbl-search').innerText = t.navSearch;
+            document.getElementById('lbl-area').innerText = t.navArea;
+            document.getElementById('lbl-profile').innerText = t.navProfile;
+
+            // Search placeholder
+            document.getElementById('live-search').placeholder = t.searchPlaceholder;
+            
+            // Quick action pills
+            document.getElementById('lbl-ads').innerText = t.adsBtn;
+            document.getElementById('lbl-mp').innerText = t.marketplaceBtn;
+            document.getElementById('lbl-emg-call').innerText = t.emergencyBtn;
+
+            // Categories header
+            document.getElementById('lbl-categories').innerText = t.categoriesHeader;
+            document.getElementById('category-count').innerText = t.allCount;
+
+            // Admin button in profile corner
+            const profileAdminBtn = document.getElementById('profile-admin-btn-text');
+            if (profileAdminBtn) profileAdminBtn.innerText = t.adminBtn;
+
+            // Notice badge
+            document.getElementById('lbl-notice-badge').innerText = t.noticeLabel;
+
+            // Emergency tab
+            document.getElementById('lbl-emergency-title').innerHTML = `<i class="fa-solid fa-phone-volume text-rose-500"></i><span>${t.emgTitle}</span>`;
+            document.getElementById('lbl-emergency-desc').innerText = t.emgDesc;
+
+            // Search tab
+            document.getElementById('lbl-search-title').innerHTML = `<i class="fa-solid fa-search text-cyan-600"></i><span>${t.searchTitle}</span>`;
+            document.getElementById('lbl-search-prompt').innerText = t.searchPrompt;
+
+            // Area tab
+            document.getElementById('lbl-area-title').innerHTML = `<i class="fa-solid fa-landmark text-amber-500"></i><span>${t.areaTitle}</span>`;
+            document.getElementById('lbl-area-h1').innerText = t.areaH1;
+            document.getElementById('lbl-area-p1').innerText = t.areaP1;
+            document.getElementById('lbl-area-h2').innerText = t.areaH2;
+            document.getElementById('lbl-area-p2').innerText = t.areaP2;
+
+            // Profile tab
+            document.getElementById('profile-app-title').innerText = t.profileAppTitle;
+            document.getElementById('profile-version').innerText = t.profileVersion;
+            document.getElementById('profile-dev-label').innerText = t.creatorLabel;
+            document.getElementById('profile-dev-bio').innerText = t.bioText;
+
+            // Footer
+            document.getElementById('footer-copyright').innerText = t.footerCopyright;
+
+            updateAdminUIState();
+            renderCategories(categories);
+            renderBanners();
         }
 
         // --- SIDEBAR ---
@@ -775,6 +916,7 @@
             if (isAdminLoggedIn) {
                 switchTab('admin');
                 renderBannerAdminList();
+                renderDeveloperAdminInputs();
                 renderAdminNotices();
                 renderAdminAds();
                 renderAdminMarketplace();
@@ -807,6 +949,7 @@
                 
                 switchTab('admin');
                 renderBannerAdminList();
+                renderDeveloperAdminInputs();
                 renderAdminNotices();
                 renderAdminAds();
                 renderAdminMarketplace();
@@ -823,6 +966,54 @@
             updateAdminUIState();
             switchTab('home');
             alert('অ্যাডমিন প্যানেল থেকে সফলভাবে লগআউট করা হয়েছে।');
+        }
+
+        // --- DEVELOPER INFO MANAGEMENT ---
+        function renderProfileDeveloper() {
+            document.getElementById('profile-dev-name').innerText = developerInfo.name;
+            document.getElementById('profile-dev-subtitle').innerText = developerInfo.subtitle;
+            document.getElementById('sidebar-dev-credit').innerText = developerInfo.subtitle;
+            document.getElementById('footer-dev-credit').innerText = developerInfo.subtitle;
+            const imgEl = document.getElementById('profile-dev-img');
+            if (imgEl && developerInfo.photo) {
+                imgEl.src = developerInfo.photo;
+            }
+        }
+
+        function renderDeveloperAdminInputs() {
+            const nameIn = document.getElementById('dev-name');
+            const subIn = document.getElementById('dev-sub');
+            const photoIn = document.getElementById('dev-photo');
+            if (nameIn) nameIn.value = developerInfo.name;
+            if (subIn) subIn.value = developerInfo.subtitle;
+            if (photoIn) photoIn.value = developerInfo.photo;
+        }
+
+        function handleDevFile(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('dev-photo').value = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveDeveloperInfo() {
+            const name = document.getElementById('dev-name').value.trim();
+            const subtitle = document.getElementById('dev-sub').value.trim();
+            const photo = document.getElementById('dev-photo').value.trim();
+
+            if (!name || !subtitle) {
+                alert('ডেভেলপারের নাম এবং সাবটাইটেল আবশ্যক।');
+                return;
+            }
+
+            developerInfo = { name, subtitle, photo, bio: developerInfo.bio };
+            localStorage.setItem('site_developer', JSON.stringify(developerInfo));
+            renderProfileDeveloper();
+            alert('ডেভেলপার তথ্য সফলভাবে সংরক্ষণ করা হয়েছে!');
         }
 
         // --- NOTICES TICKER ---
@@ -1126,12 +1317,13 @@
             }
         }
 
-        // --- RENDER CATEGORIES ---
+        // --- RENDER CATEGORIES WITH LANGUAGE SUPPORT ---
         function renderCategories(list) {
             const grid = document.getElementById('category-grid');
             if (!grid) return;
             grid.innerHTML = '';
             list.forEach(cat => {
+                const displayTitle = currentLang === 'en' ? (cat.titleEn || cat.title) : cat.title;
                 const card = document.createElement('div');
                 card.onclick = () => openCategoryModal(cat);
                 card.className = "bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 rounded-2xl p-3 flex flex-col items-center justify-center text-center aspect-[0.9] shadow-sm hover:border-cyan-500 cursor-pointer transition transform active:scale-95";
@@ -1139,12 +1331,10 @@
                     <div class="w-12 h-12 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl mb-2 shadow-inner">
                         <i class="fa-solid ${cat.icon}"></i>
                     </div>
-                    <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">${cat.title}</span>
+                    <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">${displayTitle}</span>
                 `;
                 grid.appendChild(card);
             });
-            const countEl = document.getElementById('category-count');
-            if (countEl) countEl.innerText = `সকল (${list.length})`;
         }
 
         // --- SEARCH ---
@@ -1156,7 +1346,7 @@
                 else clearBtn.classList.add('hidden');
             }
 
-            const filtered = categories.filter(c => c.title.toLowerCase().includes(q));
+            const filtered = categories.filter(c => c.title.toLowerCase().includes(q) || (c.titleEn && c.titleEn.toLowerCase().includes(q)));
             renderCategories(filtered);
         }
 
@@ -1174,7 +1364,7 @@
             if (!container) return;
 
             if (q.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">অনুসন্ধান করতে উপরে লিখুন</p>`;
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">${currentLang === 'bn' ? 'অনুসন্ধান করতে উপরে লিখুন' : 'Type above to search'}</p>`;
                 return;
             }
 
@@ -1188,7 +1378,7 @@
             }
 
             if (results.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">কোনো ফলাফল পাওয়া যায়নি</p>`;
+                container.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">${currentLang === 'bn' ? 'কোনো ফলাফল পাওয়া যায়নি' : 'No results found'}</p>`;
                 return;
             }
 
@@ -1204,7 +1394,7 @@
                     <p class="text-xs text-slate-500 mb-2"><i class="fa-solid fa-location-dot"></i> ${entry.address}</p>
                     <div class="flex justify-between items-center pt-2 border-t border-slate-100 dark:border-slate-700">
                         <span class="text-sm font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-phone text-cyan-600"></i> ${entry.phone}</span>
-                        <a href="tel:${entry.phone}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">কল করুন</a>
+                        <a href="tel:${entry.phone}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">${currentLang === 'bn' ? 'কল করুন' : 'Call'}</a>
                     </div>
                 `;
                 container.appendChild(card);
@@ -1220,13 +1410,15 @@
             dots.innerHTML = '';
 
             banners.forEach((b, idx) => {
+                const displayTitle = currentLang === 'en' ? (b.titleEn || b.title) : b.title;
+                const displaySub = currentLang === 'en' ? (b.subtitleEn || b.subtitle) : b.subtitle;
                 const slide = document.createElement('div');
                 slide.className = `absolute inset-0 transition-opacity duration-700 ease-in-out ${idx === currentBannerIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'}`;
                 slide.innerHTML = `
-                    <img src="${b.img}" alt="${b.title}" class="w-full h-full object-cover">
+                    <img src="${b.img}" alt="${displayTitle}" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-4">
-                        <h3 class="text-white font-bold text-base">${b.title}</h3>
-                        <p class="text-white/80 text-xs">${b.subtitle}</p>
+                        <h3 class="text-white font-bold text-base">${displayTitle}</h3>
+                        <p class="text-white/80 text-xs">${displaySub}</p>
                     </div>
                 `;
                 container.appendChild(slide);
@@ -1248,7 +1440,8 @@
         // --- CATEGORY MODAL (Public View) ---
         function openCategoryModal(cat) {
             currentActiveCategory = cat;
-            document.getElementById('modal-cat-title').innerText = cat.title;
+            const displayTitle = currentLang === 'en' ? (cat.titleEn || cat.title) : cat.title;
+            document.getElementById('modal-cat-title').innerText = displayTitle;
             document.getElementById('modal-cat-icon').innerHTML = `<i class="fa-solid ${cat.icon}"></i>`;
             
             renderModalEntries();
@@ -1270,7 +1463,7 @@
                 container.innerHTML = `
                     <div class="text-center py-10">
                         <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-2"></i>
-                        <p class="text-sm text-slate-500">এই ক্যাটাগরিতে কোনো তথ্য নেই</p>
+                        <p class="text-sm text-slate-500">${currentLang === 'bn' ? 'এই ক্যাটাগরিতে কোনো তথ্য নেই' : 'No entries in this category'}</p>
                     </div>
                 `;
                 return;
@@ -1298,7 +1491,7 @@
                         </span>
                         <a href="tel:${entry.phone}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow transition flex items-center space-x-1">
                             <i class="fa-solid fa-phone"></i>
-                            <span>কল করুন</span>
+                            <span>${currentLang === 'bn' ? 'কল করুন' : 'Call'}</span>
                         </a>
                     </div>
                 `;
