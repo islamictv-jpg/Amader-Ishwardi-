@@ -387,12 +387,12 @@
                     <i class="fa-solid fa-user-shield"></i>
                 </div>
                 <h3 class="font-bold text-lg">অ্যাডমিন প্যানেল লগইন</h3>
-                <p class="text-xs text-slate-500">পাসওয়ার্ড দিন: <span class="font-mono font-bold text-cyan-600">admin123</span></p>
+                <p class="text-xs text-slate-500">গোপন পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
             </div>
             <div class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">পাসওয়ার্ড</label>
-                    <input type="password" id="admin-password-input" placeholder="admin123" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                    <input type="password" id="admin-password-input" placeholder="পাসওয়ার্ড লিখুন..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
                 </div>
                 <button onclick="verifyAdminLogin()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 rounded-xl shadow-md transition">
                     প্রবেশ করুন
@@ -626,7 +626,7 @@
 
         function verifyAdminLogin() {
             const pass = document.getElementById('admin-password-input').value.trim();
-            if (pass === 'admin123') {
+            if (pass === '256%ABir@') {
                 isAdminLoggedIn = true;
                 localStorage.setItem('isAdminLoggedIn', 'true');
                 closeAdminLoginModal();
@@ -637,7 +637,7 @@
                 populateAdminCategorySelect();
                 alert('সফলভাবে অ্যাডমিন প্যানেলে প্রবেশ করা হয়েছে!');
             } else {
-                alert('ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন (admin123)।');
+                alert('ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।');
             }
         }
 
@@ -868,15 +868,30 @@
             container.innerHTML = '';
             banners.forEach((b, idx) => {
                 const div = document.createElement('div');
-                div.className = "bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2";
+                div.className = "bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2.5";
                 div.innerHTML = `
-                    <p class="text-xs font-bold text-slate-500">ব্যানার ছবি #${idx + 1}</p>
+                    <p class="text-xs font-bold text-slate-600 dark:text-slate-300">ব্যানার ছবি #${idx + 1}</p>
                     <input type="text" id="banner-title-${idx}" value="${b.title}" placeholder="শিরোনাম" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2">
                     <input type="text" id="banner-sub-${idx}" value="${b.subtitle}" placeholder="উপ-শিরোনাম" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2">
-                    <input type="text" id="banner-img-${idx}" value="${b.img}" placeholder="ছবির ইমেজ URL" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2">
+                    <div>
+                        <label class="block text-[11px] text-slate-400 mb-1">ইমেজ URL অথবা ডিভাইস থেকে ছবি আপলোড করুন:</label>
+                        <input type="text" id="banner-img-${idx}" value="${b.img}" placeholder="ছবির ইমেজ URL" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2 mb-1.5">
+                        <input type="file" accept="image/*" onchange="handleBannerFile(event, ${idx})" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-cyan-50 file:text-cyan-700 hover:file:bg-cyan-100 cursor-pointer">
+                    </div>
                 `;
                 container.appendChild(div);
             });
+        }
+
+        function handleBannerFile(event, idx) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById(`banner-img-${idx}`).value = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
         }
 
         function saveBanners() {
@@ -954,7 +969,7 @@
 
         function editEntry(catId, entryId) {
             const entries = serviceEntries[catId] || [];
-            const entry = entries.find(e => e.id ===entryId);
+            const entry = entries.find(e => e.id === entryId);
             if (!entry) return;
 
             currentEditEntryId = entryId;
