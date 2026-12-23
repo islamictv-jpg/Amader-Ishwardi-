@@ -1,0 +1,6 @@
+{
+  "name": "আমাদের ঈশ্বরদী",
+  "description": "Local city and district information portal app for our city",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
