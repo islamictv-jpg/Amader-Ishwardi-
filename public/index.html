@@ -380,7 +380,7 @@
             <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm space-y-4">
                 <h3 class="font-bold text-sm text-cyan-600 flex items-center space-x-2">
                     <i class="fa-solid fa-folder-tree"></i>
-                    <span>ক্যাটাগরিভিত্তিক তথ্য ম্যানেজমেন্ট</span>
+                    <span>ক্যাটাগরিভিত্তিক তথ্য ম্যানেজমেন্ট (নির্দিষ্ট ফিল্ডসহ)</span>
                 </h3>
                 <div>
                     <label class="block text-xs font-semibold text-slate-500 mb-1">ক্যাটাগরি নির্বাচন করুন:</label>
@@ -507,7 +507,7 @@
         </div>
     </div>
 
-    <!-- ADMIN ADD / EDIT ENTRY MODAL -->
+    <!-- ADMIN ADD / EDIT ENTRY MODAL WITH DYNAMIC CATEGORY FIELDS -->
     <div id="admin-entry-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto">
             <button onclick="closeAddEntryModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600">
@@ -515,31 +515,12 @@
             </button>
             <h3 id="entry-modal-title" class="font-bold text-lg mb-4 text-cyan-600">নতুন তথ্য যোগ করুন</h3>
             <input type="hidden" id="edit-entry-id">
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">নাম / শিরোনাম *</label>
-                    <input type="text" id="entry-title" placeholder="যেমন: ডাঃ মোঃ আব্দুল লতিফ" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">উপ-শিরোনাম / পেশা *</label>
-                    <input type="text" id="entry-subtitle" placeholder="যেমন: এমবিবিএস, সার্জন" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">ঠিকানা ও এলাকা *</label>
-                    <input type="text" id="entry-address" placeholder="যেমন: উপজেলা স্বাস্থ্য কমপ্লেক্স" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">মোবাইল নম্বর *</label>
-                    <input type="text" id="entry-phone" placeholder="যেমন: 01711223344" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">সময়সূচি / বিবরণ</label>
-                    <input type="text" id="entry-timing" placeholder="যেমন: সকাল ৯টা - দুপুর ২টা" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                </div>
-                <button onclick="saveServiceEntry()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 rounded-xl shadow-md transition mt-2">
-                    তথ্য সংরক্ষণ করুন
-                </button>
+            <div id="dynamic-fields-container" class="space-y-3">
+                <!-- Dynamically rendered based on selected category -->
             </div>
+            <button onclick="saveDynamicServiceEntry()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 rounded-xl shadow-md transition mt-4">
+                তথ্য সংরক্ষণ করুন
+            </button>
         </div>
     </div>
 
@@ -614,25 +595,25 @@
         let categories = [
             { id: 'doctor', title: 'ডাক্তার', titleEn: 'Doctor', icon: 'fa-user-doctor' },
             { id: 'hospital', title: 'হাসপাতাল', titleEn: 'Hospital', icon: 'fa-hospital' },
-            { id: 'diagnostic', title: 'ডায়াগনস্টিক', titleEn: 'Diagnostic', icon: 'fa-microscope' },
+            { id: 'diagnostic', title: 'ডায়াগনস্টিক সেন্টার', titleEn: 'Diagnostic Center', icon: 'fa-microscope' },
             { id: 'pharmacy', title: 'ফার্মেসি', titleEn: 'Pharmacy', icon: 'fa-pills' },
-            { id: 'blood', title: 'রক্তদাতা / ব্লাড ব্যাংক', titleEn: 'Blood Bank', icon: 'fa-droplet' },
+            { id: 'blood', title: 'রক্তদাতা / ব্লাড ব্যাংক', titleEn: 'Blood Donor', icon: 'fa-droplet' },
             { id: 'ambulance', title: 'অ্যাম্বুলেন্স', titleEn: 'Ambulance', icon: 'fa-truck-medical' },
             { id: 'fire', title: 'ফায়ার সার্ভিস', titleEn: 'Fire Service', icon: 'fa-fire-extinguisher' },
             { id: 'police', title: 'থানা-পুলিশ', titleEn: 'Police', icon: 'fa-shield-halved' },
-            { id: 'bus', title: 'বাসের সময়সূচি', titleEn: 'Bus Schedule', icon: 'fa-bus' },
-            { id: 'train', title: 'ট্রেনের সময়সূচি', titleEn: 'Train Schedule', icon: 'fa-train' },
+            { id: 'bus', title: 'বাস সার্ভিস', titleEn: 'Bus Schedule', icon: 'fa-bus' },
+            { id: 'train', title: 'ট্রেন সার্ভিস', titleEn: 'Train Schedule', icon: 'fa-train' },
             { id: 'car', title: 'গাড়ি ভাড়া', titleEn: 'Rent a Car', icon: 'fa-car' },
             { id: 'courier', title: 'কুরিয়ার সার্ভিস', titleEn: 'Courier', icon: 'fa-box' },
-            { id: 'tourist', title: 'দর্শনীয় স্থান', titleEn: 'Tourist Spots', icon: 'fa-image-portrait' },
+            { id: 'tourist', title: 'দর্শনীয় স্থান', titleEn: 'Tourist Spots', icon: 'fa-image-portrait' },
             { id: 'education', title: 'শিক্ষা প্রতিষ্ঠান', titleEn: 'Education', icon: 'fa-graduation-cap' },
-            { id: 'tuition', title: 'টিউশন সেবা', titleEn: 'Tuition', icon: 'fa-book-open' },
+            { id: 'tuition', title: 'টিউশন / কোচিং', titleEn: 'Tuition / Coaching', icon: 'fa-book-open' },
             { id: 'lawyer', title: 'আইনজীবী', titleEn: 'Lawyer', icon: 'fa-scale-balanced' },
             { id: 'job', title: 'চাকরি', titleEn: 'Jobs', icon: 'fa-briefcase' },
-            { id: 'buysell', title: 'ক্রয়-বিক্রয়', titleEn: 'Buy & Sell', icon: 'fa-store' },
-            { id: 'tolet', title: 'বাসা ভাড়া', titleEn: 'To-Let', icon: 'fa-house-chimney' },
-            { id: 'hotel', title: 'হোটেল ও রেস্টুরেন্ট', titleEn: 'Hotel & Rest.', icon: 'fa-utensils' },
-            { id: 'history', title: 'ইতিহাস ও ঐতিহ্য', titleEn: 'History', icon: 'fa-landmark' }
+            { id: 'buysell', title: 'ক্রয়-বিক্রয়', titleEn: 'Buy & Sell', icon: 'fa-store' },
+            { id: 'tolet', title: 'বাসা ভাড়া', titleEn: 'House Rent', icon: 'fa-house-chimney' },
+            { id: 'hotel', title: 'হোটেল ও রেস্টুরেন্ট', titleEn: 'Hotel & Restaurant', icon: 'fa-utensils' },
+            { id: 'history', title: 'ইতিহাস ও ঐতিহ্য', titleEn: 'History & Heritage', icon: 'fa-landmark' }
         ];
 
         let defaultBanners = [
@@ -668,25 +649,16 @@
 
         let defaultEntries = {
             doctor: [
-                { id: 'd1', title: 'ডাঃ মোঃ আব্দুল লতিফ', subtitle: 'এমবিবিএস, এফসিপিএস (সার্জারি)', address: 'উপজেলা স্বাস্থ্য কমপ্লেক্স', phone: '01711223344', timing: 'সকাল ৯টা - দুপুর ২টা' },
-                { id: 'd2', title: 'ডাঃ ফারজানা ইয়াসমিন', subtitle: 'এমবিবিএস, বিসিএস', address: 'পৌর গেট রোড, ঈশ্বরদী', phone: '01811334455', timing: 'বিকাল ৪টা - রাত ৮টা' }
+                { id: 'd1', name: 'ডাঃ মোঃ আব্দুল লতিফ', specialty: 'সার্জারি বিশেষজ্ঞ', qualification: 'এমবিবিএস, এফসিপিএস', chamber: 'পিপলস ক্লিনিক', address: 'উপজেলা স্বাস্থ্য কমপ্লেক্স রোড', phone: '01711223344', fee: '৫০০ টাকা', timing: 'সকাল ৯টা - দুপুর ২টা', serialNote: 'সিরিয়ালের জন্য নাম রেজিস্ট্রি করুন', image: '' }
             ],
             hospital: [
-                { id: 'h1', title: 'ঈশ্বরদী উপজেলা স্বাস্থ্য কমপ্লেক্স', subtitle: 'সরকারি হাসপাতাল', address: 'হাসপাতাল রোড', phone: '073165011', timing: '২৪ ঘণ্টা' },
-                { id: 'h2', title: 'পিপলস হসপিটাল এন্ড ডায়াগনস্টিক', subtitle: 'বেসরকারি ক্লিনিক', address: 'স্টেশন রোড', phone: '01722334455', timing: '২৪ ঘণ্টা' }
+                { id: 'h1', title: 'ঈশ্বরদী উপজেলা স্বাস্থ্য কমপ্লেক্স', type: 'সরকারি', address: 'হাসপাতাল রোড', phone: '073165011', emergencyPhone: '01700112233', departments: 'জরুরি, সার্জারি, গাইনী, শিশু', facilities: '২৪ ঘণ্টা সেবা, অ্যাম্বুলেন্স', image: '' }
             ],
             police: [
-                { id: 'p1', title: 'ঈশ্বরদী থানা', subtitle: 'থানা ও কন্ট্রোল রুম', address: 'স্টেশন রোড', phone: '01320123456', timing: '২৪ ঘণ্টা' },
-                { id: 'p2', title: 'পাকশী হাইওয়ে পুলিশ ফাঁড়ি', subtitle: 'নিরাপত্তা ফাঁড়ি', address: 'পাকশী', phone: '01320654321', timing: '২৪ ঘণ্টা' }
+                { id: 'p1', title: 'ঈশ্বরদী থানা', officerName: 'ওসি মহোদয়', address: 'স্টেশন রোড', phone: '01320123456', dutyPhone: '01320123457', emergencyContact: '৯৯৯ / কন্ট্রোল রুম', timing: '২৪ ঘণ্টা' }
             ],
             ambulance: [
-                { id: 'a1', title: 'আল-মদিনা এম্বুলেন্স সার্ভিস', subtitle: 'এসি ও নন-এসি', address: 'স্টেশন রোড', phone: '01799001122', timing: '২৪ ঘণ্টা' }
-            ],
-            blood: [
-                { id: 'b1', title: 'ঈশ্বরদী ব্লাড ডোনার ক্লাব', subtitle: 'স্বেচ্ছায় রক্তদাতা সংগঠন', address: 'কলেজ রোড', phone: '01777889900', timing: '২৪ ঘণ্টা' }
-            ],
-            job: [
-                { id: 'j1', title: 'ঈশ্বরদী পৌরসভায় নিয়োগ বিজ্ঞপ্তি', subtitle: 'বিভিন্ন পদে জনবল নিয়োগ', address: 'পৌরসভা কার্যালয়', phone: '0731-50123', timing: 'আবেদনের শেষ তারিখ: ৩০ জানুয়ারি' }
+                { id: 'title', title: 'আল-মদিনা এম্বুলেন্স সার্ভিস', owner: 'রহিম মিয়া', vehicleType: 'এসি ও নন-এসি হাইয়েস', phone: '01799001122', serviceArea: 'ঈশ্বরদী ও পাবনা জেলা', fareDetails: 'প্রতি কিলোমিটার ২০ টাকা', is24Hours: 'হ্যাঁ' }
             ]
         };
 
@@ -826,54 +798,43 @@
             document.getElementById('app-title-text').innerText = t.appTitle;
             document.getElementById('lang-btn').innerText = currentLang === 'bn' ? 'EN' : 'বাং';
             
-            // Nav labels
             document.getElementById('lbl-home').innerText = t.navHome;
             document.getElementById('lbl-emergency').innerText = t.navEmergency;
             document.getElementById('lbl-search').innerText = t.navSearch;
             document.getElementById('lbl-area').innerText = t.navArea;
             document.getElementById('lbl-profile').innerText = t.navProfile;
 
-            // Search placeholder
             document.getElementById('live-search').placeholder = t.searchPlaceholder;
             
-            // Quick action pills
             document.getElementById('lbl-ads').innerText = t.adsBtn;
             document.getElementById('lbl-mp').innerText = t.marketplaceBtn;
             document.getElementById('lbl-emg-call').innerText = t.emergencyBtn;
 
-            // Categories header
             document.getElementById('lbl-categories').innerText = t.categoriesHeader;
             document.getElementById('category-count').innerText = t.allCount;
 
-            // Admin button in profile corner
             const profileAdminBtn = document.getElementById('profile-admin-btn-text');
             if (profileAdminBtn) profileAdminBtn.innerText = t.adminBtn;
 
-            // Notice badge
             document.getElementById('lbl-notice-badge').innerText = t.noticeLabel;
 
-            // Emergency tab
             document.getElementById('lbl-emergency-title').innerHTML = `<i class="fa-solid fa-phone-volume text-rose-500"></i><span>${t.emgTitle}</span>`;
             document.getElementById('lbl-emergency-desc').innerText = t.emgDesc;
 
-            // Search tab
             document.getElementById('lbl-search-title').innerHTML = `<i class="fa-solid fa-search text-cyan-600"></i><span>${t.searchTitle}</span>`;
             document.getElementById('lbl-search-prompt').innerText = t.searchPrompt;
 
-            // Area tab
             document.getElementById('lbl-area-title').innerHTML = `<i class="fa-solid fa-landmark text-amber-500"></i><span>${t.areaTitle}</span>`;
             document.getElementById('lbl-area-h1').innerText = t.areaH1;
             document.getElementById('lbl-area-p1').innerText = t.areaP1;
             document.getElementById('lbl-area-h2').innerText = t.areaH2;
             document.getElementById('lbl-area-p2').innerText = t.areaP2;
 
-            // Profile tab
             document.getElementById('profile-app-title').innerText = t.profileAppTitle;
             document.getElementById('profile-version').innerText = t.profileVersion;
             document.getElementById('profile-dev-label').innerText = t.creatorLabel;
             document.getElementById('profile-dev-bio').innerText = t.bioText;
 
-            // Footer
             document.getElementById('footer-copyright').innerText = t.footerCopyright;
 
             updateAdminUIState();
@@ -1371,7 +1332,8 @@
             let results = [];
             for (let catId in serviceEntries) {
                 serviceEntries[catId].forEach(entry => {
-                    if (entry.title.toLowerCase().includes(q) || entry.subtitle.toLowerCase().includes(q) || entry.address.toLowerCase().includes(q) || entry.phone.includes(q)) {
+                    let searchable = (entry.title || entry.name || '') + ' ' + (entry.subtitle || entry.specialty || '') + ' ' + (entry.address || '') + ' ' + (entry.phone || '');
+                    if (searchable.toLowerCase().includes(q)) {
                         results.push(entry);
                     }
                 });
@@ -1384,17 +1346,22 @@
 
             container.innerHTML = '';
             results.forEach(entry => {
+                const titleText = entry.title || entry.name || 'তথ্য';
+                const subText = entry.subtitle || entry.specialty || entry.category || '';
+                const addrText = entry.address || '';
+                const phoneText = entry.phone || '';
+
                 const card = document.createElement('div');
                 card.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm";
                 card.innerHTML = `
                     <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-bold text-base text-slate-800 dark:text-white">${entry.title}</h4>
-                        <span class="text-xs text-cyan-600 font-semibold">${entry.subtitle}</span>
+                        <h4 class="font-bold text-base text-slate-800 dark:text-white">${titleText}</h4>
+                        <span class="text-xs text-cyan-600 font-semibold">${subText}</span>
                     </div>
-                    <p class="text-xs text-slate-500 mb-2"><i class="fa-solid fa-location-dot"></i> ${entry.address}</p>
+                    ${addrText ? `<p class="text-xs text-slate-500 mb-2"><i class="fa-solid fa-location-dot"></i> ${addrText}</p>` : ''}
                     <div class="flex justify-between items-center pt-2 border-t border-slate-100 dark:border-slate-700">
-                        <span class="text-sm font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-phone text-cyan-600"></i> ${entry.phone}</span>
-                        <a href="tel:${entry.phone}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">${currentLang === 'bn' ? 'কল করুন' : 'Call'}</a>
+                        ${phoneText ? `<span class="text-sm font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-phone text-cyan-600"></i> ${phoneText}</span>` : '<span></span>'}
+                        ${phoneText ? `<a href="tel:${phoneText}" class="bg-cyan-600 hover:bg-cyan-700  text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">${currentLang === 'bn' ? 'কল করুন' : 'Call'}</a>` : ''}
                     </div>
                 `;
                 container.appendChild(card);
@@ -1471,32 +1438,124 @@
 
             entries.forEach(entry => {
                 const card = document.createElement('div');
-                card.className = "bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-4 shadow-sm";
-                card.innerHTML = `
-                    <div class="flex justify-between items-start mb-2">
-                        <div>
-                            <h4 class="font-bold text-base text-slate-800 dark:text-white">${entry.title}</h4>
-                            <p class="text-xs text-cyan-600 dark:text-cyan-400 font-medium">${entry.subtitle}</p>
-                        </div>
-                        ${entry.timing ? `<span class="bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 text-[10px] font-bold px-2 py-0.5 rounded-md">${entry.timing}</span>` : ''}
-                    </div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center space-x-1 mb-3">
-                        <i class="fa-solid fa-location-dot text-slate-400 w-3"></i>
-                        <span>${entry.address}</span>
-                    </p>
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
-                        <span class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center space-x-1.5">
-                            <i class="fa-solid fa-phone text-cyan-600"></i>
-                            <span>${entry.phone}</span>
-                        </span>
-                        <a href="tel:${entry.phone}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow transition flex items-center space-x-1">
-                            <i class="fa-solid fa-phone"></i>
-                            <span>${currentLang === 'bn' ? 'কল করুন' : 'Call'}</span>
-                        </a>
-                    </div>
-                `;
+                card.className = "bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-4 shadow-sm space-y-2";
+                
+                let html = '';
+                if (entry.image) {
+                    html += `<img src="${entry.image}" class="w-full h-36 object-cover rounded-xl mb-2">`;
+                }
+                html += `<div class="flex justify-between items-start">`;
+                html += `<div><h4 class="font-bold text-base text-slate-800 dark:text-white">${entry.title || entry.name || 'তথ্য'}</h4>`;
+                if (entry.specialty || entry.subtitle || entry.type) {
+                    html += `<p class="text-xs text-cyan-600 dark:text-cyan-400 font-medium">${entry.specialty || entry.subtitle || entry.type}</p>`;
+                }
+                html += `</div>`;
+                if (entry.fee || entry.price || entry.rent) {
+                    html += `<span class="bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 text-xs font-bold px-2.5 py-1 rounded-lg">${entry.fee || entry.price || entry.rent}</span>`;
+                }
+                html += `</div>`;
+
+                // Render dynamic fields details
+                for (let key in entry) {
+                    if (['id', 'title', 'name', 'specialty', 'subtitle', 'type', 'fee', 'price', 'rent', 'image'].includes(key)) continue;
+                    let val = entry[key];
+                    if (val) {
+                        html += `<p class="text-xs text-slate-600 dark:text-slate-300"><strong>${getLabelForField(key)}:</strong> ${val}</p>`;
+                    }
+                }
+
+                if (entry.phone || entry.emergencyPhone) {
+                    let phone = entry.phone || entry.emergencyPhone;
+                    html += `<div class="flex items-center justify-between pt-2 border-t border-slate-200/60 dark:border-slate-700/60 mt-2">`;
+                    html += `<span class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center space-x-1.5"><i class="fa-solid fa-phone text-cyan-600"></i><span>${phone}</span></span>`;
+                    html += `<a href="tel:${phone}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow transition flex items-center space-x-1"><i class="fa-solid fa-phone"></i><span>কল করুন</span></a>`;
+                    html += `</div>`;
+                }
+
+                card.innerHTML = html;
                 container.appendChild(card);
             });
+        }
+
+        function getLabelForField(key) {
+            const labels = {
+                qualification: 'শিক্ষাগত যোগ্যতা',
+                chamber: 'চেম্বার',
+                address: 'ঠিকানা',
+                timing: 'সময়সূচি',
+                serialNote: 'সিরিয়াল নিয়ম',
+                emergencyPhone: 'জরুরি নম্বর',
+                departments: 'বিভাগসমূহ',
+                facilities: 'সুযোগ-সুবিধা',
+                testList: 'পরীক্ষার তালিকা',
+                testPrice: 'পরীক্ষার মূল্য',
+                reportTime: 'রিপোর্ট সময়',
+                owner: 'মালিক',
+                is24Hours: '২৪ ঘণ্টা খোলা',
+                homeDelivery: 'হোম ডেলিভারি',
+                bloodGroup: 'রক্তের গ্রুপ',
+                lastDonationDate: 'শেষ রক্তদান',
+                isAvailable: 'রক্তদানে আগ্রহী',
+                vehicleType: 'গাড়ির ধরন',
+                serviceArea: 'এলাকা',
+                fareDetails: 'ভাড়া বিবরণ',
+                officerName: 'কর্তৃপক্ষের নাম',
+                dutyPhone: 'ডিউটি নম্বর',
+                emergencyContact: 'জরুরি যোগাযোগ',
+                counterName: 'কাউন্টার',
+                route: 'রুট',
+                departureTime: 'ছাড়ার সময়',
+                ticketLink: 'টিকিট লিংক',
+                trainNo: 'ট্রেন নম্বর',
+                fromStation: 'প্রস্থান স্টেশন',
+                toStation: 'গন্তব্য স্টেশন',
+                arrivalTime: 'পৌঁছানোর সময়',
+                offDay: 'সাপ্তাহিক বন্ধ',
+                vehicleModel: 'গাড়ির মডেল',
+                location: 'অবস্থান',
+                driverStatus: 'চালক অবস্থা',
+                branchName: 'শাখা',
+                serviceType: 'সার্ভিস ধরন',
+                deliveryTime: 'ডেলিভারি সময়',
+                charge: 'চার্জ',
+                homePickup: 'হোম পিকআপ',
+                description: 'বিবরণ',
+                mapLink: 'ম্যাপ লিংক',
+                entryFee: 'প্রবেশ ফি',
+                institutionType: 'প্রতিষ্ঠান ধরন',
+                headName: 'প্রধানের নাম',
+                eiinCode: 'EIIN কোড',
+                educationLevel: 'শিক্ষার স্তর',
+                admissionInfo: 'ভর্তি তথ্য',
+                website: 'ওয়েবসাইট',
+                subjects: 'বিষয়',
+                classes: 'শ্রেণি',
+                experience: 'অভিজ্ঞতা',
+                medium: 'মাধ্যম',
+                salary: 'বেতন/পারিশ্রমিক',
+                designation: 'পদবি',
+                barCouncilInfo: 'বার কাউন্সিল',
+                specialty: 'বিশেষজ্ঞ ক্ষেত্র',
+                companyName: 'প্রতিষ্ঠান নাম',
+                jobType: 'চাকরি ধরন',
+                workplace: 'কর্মস্থল',
+                deadline: 'শেষ তারিখ',
+                applyLink: 'আবেদন লিংক',
+                productCategory: 'পণ্যের ক্যাটাগরি',
+                condition: 'অবস্থা (নতুন/পুরাতন)',
+                sellerName: 'বিক্রেতা',
+                houseType: 'বাসার ধরন',
+                rooms: 'রুম সংখ্যা',
+                bathrooms: 'বাথরুম সংখ্যা',
+                advance: 'অগ্রিম',
+                utilities: 'ইউটিলিটি সুবিধা',
+                availableDate: 'পাওয়ার তারিখ',
+                placeType: 'প্রতিষ্ঠানের ধরন',
+                menuList: 'খাবারের তালিকা',
+                priceList: 'মূল্যতালিকা',
+                roomFacility: 'আবাসিক সুবিধা'
+            };
+            return labels[key] || key;
         }
 
         // --- EMERGENCY TAB LIST ---
@@ -1514,17 +1573,18 @@
             });
 
             allEmergency.forEach(entry => {
+                let phone = entry.phone || entry.emergencyPhone || '01700000000';
                 const card = document.createElement('div');
                 card.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm flex items-center justify-between";
                 card.innerHTML = `
                     <div>
-                        <h4 class="font-bold text-base text-slate-800 dark:text-white">${entry.title}</h4>
-                        <p class="text-xs text-rose-600 dark:text-rose-400 font-medium">${entry.subtitle}</p>
-                        <p class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-location-dot"></i> ${entry.address}</p>
+                        <h4 class="font-bold text-base text-slate-800 dark:text-white">${entry.title || entry.name}</h4>
+                        <p class="text-xs text-rose-600 dark:text-rose-400 font-medium">${entry.specialty || entry.subtitle || entry.type || 'জরুরি সেবা'}</p>
+                        <p class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-location-dot"></i> ${entry.address || 'ঈশ্বরদী'}</p>
                     </div>
-                    <a href="tel:${entry.phone}" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-md transition flex items-center space-x-1.5 shrink-0">
+                    <a href="tel:${phone}" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-md transition flex items-center space-x-1.5 shrink-0">
                         <i class="fa-solid fa-phone"></i>
-                        <span>${entry.phone}</span>
+                        <span>${phone}</span>
                     </a>
                 `;
                 container.appendChild(card);
@@ -1575,7 +1635,7 @@
             alert('ব্যানার সফলভাবে আপডেট করা হয়েছে!');
         }
 
-        // --- CATEGORY MANAGEMENT ---
+        // --- CATEGORY MANAGEMENT & DYNAMIC FIELDS CONFIG ---
         function populateAdminCategorySelect() {
             const select = document.getElementById('admin-category-select');
             if (!select) return;
@@ -1602,13 +1662,14 @@
             }
 
             entries.forEach(entry => {
+                const titleText = entry.title || entry.name || 'তথ্য';
+                const subText = entry.specialty || entry.subtitle || entry.phone || '';
                 const div = document.createElement('div');
                 div.className = "bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center";
                 div.innerHTML = `
                     <div>
-                        <h4 class="font-bold text-sm text-slate-800 dark:text-white">${entry.title}</h4>
-                        <p class="text-xs text-cyan-600">${entry.subtitle} | ${entry.phone}</p>
-                        <p class="text-[11px] text-slate-400">${entry.address}</p>
+                        <h4 class="font-bold text-sm text-slate-800 dark:text-white">${titleText}</h4>
+                        <p class="text-xs text-cyan-600">${subText}</p>
                     </div>
                     <div class="flex space-x-2">
                         <button onclick="editEntry('${catId}', '${entry.id}')" class="bg-amber-500 text-white text-xs px-2.5 py-1.5 rounded-lg shadow"><i class="fa-solid fa-pen"></i></button>
@@ -1619,18 +1680,225 @@
             });
         }
 
+        // Definition of specific input fields per category requested by user
+        const categoryFieldsConfig = {
+            doctor: [
+                { key: 'name', label: 'ডাক্তারের নাম', type: 'text', placeholder: 'যেমন: ডাঃ মোঃ আব্দুল লতিফ' },
+                { key: 'specialty', label: 'বিশেষজ্ঞ বিভাগ', type: 'text', placeholder: 'যেমন: সার্জারি ও মেডিসিন' },
+                { key: 'qualification', label: 'শিক্ষাগত যোগ্যতা', type: 'text', placeholder: 'যেমন: এমবিবিএস, এফসিপিএস' },
+                { key: 'chamber', label: 'চেম্বারের নাম', type: 'text', placeholder: 'যেমন: পিপলস ক্লিনিক' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'যেমন: উপজেলা স্বাস্থ্য কমপ্লেক্স রোড' },
+                { key: 'phone', label: 'মোবাইল নম্বর', type: 'text', placeholder: 'যেমন: 01711223344' },
+                { key: 'fee', label: 'ভিজিট ফি', type: 'text', placeholder: 'যেমন: ৫০০ টাকা' },
+                { key: 'timing', label: 'রোগী দেখার সময়সূচি', type: 'text', placeholder: 'যেমন: সকাল ৯টা - দুপুর ২টা' },
+                { key: 'serialNote', label: 'সিরিয়াল নেওয়ার নিয়ম', type: 'text', placeholder: 'যেমন: নাম রেজিস্ট্রি করুন' },
+                { key: 'image', label: 'ছবির URL অথবা আপলোড', type: 'image', placeholder: 'ইমেজ URL' }
+            ],
+            hospital: [
+                { key: 'title', label: 'হাসপাতালের নাম', type: 'text', placeholder: 'যেমন: ঈশ্বরদী উপজেলা স্বাস্থ্য কমপ্লেক্স' },
+                { key: 'type', label: 'ধরণ (সরকারি/বেসরকারি)', type: 'text', placeholder: 'যেমন: সরকারি' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'হাসপাতাল রোড' },
+                { key: 'phone', label: 'মোবাইল নম্বর', type: 'text', placeholder: '073165011' },
+                { key: 'emergencyPhone', label: 'জরুরি নম্বর', type: 'text', placeholder: '01700112233' },
+                { key: 'departments', label: 'বিভাগসমূহ', type: 'text', placeholder: 'জরুরি, সার্জারি, গাইনী' },
+                { key: 'facilities', label: 'সুযোগ-সুবিধা', type: 'text', placeholder: 'অ্যাম্বুলেন্স, ২৪ ঘণ্টা সেবা' },
+                { key: 'image', label: 'ছবির URL অথবা আপলোড', type: 'image', placeholder: 'ইমেজ URL' }
+            ],
+            diagnostic: [
+                { key: 'title', label: 'প্রতিষ্ঠানের নাম', type: 'text', placeholder: 'যেমন: পপুলার ডায়াগনস্টিক' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'স্টেশন রোড' },
+                { key: 'phone', label: 'মোবাইল নম্বর', type: 'text', placeholder: '01722334455' },
+                { key: 'testList', label: 'পরীক্ষার তালিকা', type: 'text', placeholder: 'ব্লাড টেস্ট, এক্স-রে, ইউএসজি' },
+                { key: 'testPrice', label: 'পরীক্ষার মূল্য', type: 'text', placeholder: 'তালিকা অনুযায়ী সাশ্রয়ী' },
+                { key: 'reportTime', label: 'রিপোর্ট দেওয়ার সময়', type: 'text', placeholder: 'Same Day / ২৪ ঘণ্টা' },
+                { key: 'image', label: 'ছবির URL অথবা আপলোড', type: 'image', placeholder: 'ইমেজ URL' }
+            ],
+            pharmacy: [
+                { key: 'title', label: 'ফার্মেসির নাম', type: 'text', placeholder: 'মদিনা ফার্মেসি' },
+                { key: 'owner', label: 'মালিকের নাম', type: 'text', placeholder: 'মোঃ রফিকুল ইসলাম' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'পৌর গেট' },
+                { key: 'phone', label: 'মোবাইল নম্বর', type: 'text', placeholder: '01811223344' },
+                { key: 'timing', label: 'খোলার সময়', type: 'text', placeholder: 'সকাল ৮টা - রাত ১১টা' },
+                { key: 'is24Hours', label: '২৪ ঘণ্টা খোলা কি না', type: 'text', placeholder: 'হ্যাঁ / না' },
+                { key: 'homeDelivery', label: 'হোম ডেলিভারি সুবিধা', type: 'text', placeholder: 'রয়েছে' }
+            ],
+            blood: [
+                { key: 'title', label: 'দাতার নাম', type: 'text', placeholder: 'মোঃ তানভীর আহমেদ' },
+                { key: 'bloodGroup', label: 'রক্তের গ্রুপ', type: 'text', placeholder: 'A+ (Positive)' },
+                { key: 'address', label: 'এলাকা', type: 'text', placeholder: 'কলেজ রোড, ঈশ্বরদী' },
+                { key: 'phone', label: 'যোগাযোগ নম্বর', type: 'text', placeholder: '01777889900' },
+                { key: 'lastDonationDate', label: 'সর্বশেষ রক্তদানের তারিখ', type: 'text', placeholder: '১৫/১০/২০২৫' },
+                { key: 'isAvailable', label: 'বর্তমানে রক্তদানে আগ্রহী কি না', type: 'text', placeholder: 'হ্যাঁ' }
+            ],
+            ambulance: [
+                { key: 'title', label: 'সার্ভিসের নাম', type: 'text', placeholder: 'আল-মদিনা এম্বুলেন্স' },
+                { key: 'owner', label: 'মালিক বা চালকের নাম', type: 'text', placeholder: 'রহিম মিয়া' },
+                { key: 'vehicleType', label: 'গাড়ির ধরন', type: 'text', placeholder: 'এসি হাইয়েস' },
+                { key: 'phone', label: 'মোবাইল নম্বর', type: 'text', placeholder: '01799001122' },
+                { key: 'serviceArea', label: 'সার্ভিসের এলাকা', type: 'text', placeholder: 'ঈশ্বরদী থেকে যেকোনো স্থান' },
+                { key: 'fareDetails', label: 'ভাড়ার বিবরণ', type: 'text', placeholder: '২০ টাকা প্রতি কিমি' },
+                { key: 'is24Hours', label: '২৪ ঘণ্টা সার্ভিস আছে কি না', type: 'text', placeholder: 'হ্যাঁ' }
+            ],
+            fire: [
+                { key: 'title', label: 'স্টেশনের নাম', type: 'text', placeholder: 'ঈশ্বরদী ফায়ার সার্ভিস স্টেশন' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'ফায়ার সার্ভিস মোড়' },
+                { key: 'phone', label: 'জরুরি ফোন নম্বর', type: 'text', placeholder: '01700000000' },
+                { key: 'officerName', label: 'দায়িত্বপ্রাপ্ত কর্মকর্তার নাম', type: 'text', placeholder: 'স্টেশন অফিসার' },
+                { key: 'serviceArea', label: 'সেবার আওতাধীন এলাকা', type: 'text', placeholder: 'ঈশ্বরদী উপজেলা ও আশপাশ' }
+            ],
+            police: [
+                { key: 'title', label: 'থানার নাম', type: 'text', placeholder: 'ঈশ্বরদী থানা' },
+                { key: 'officerName', label: 'ওসির নাম', type: 'text', placeholder: 'ওসি মহোদয়' },
+                { key: 'address', label: 'অফিসের ঠিকানা', type: 'text', placeholder: 'স্টেশন রোড' },
+                { key: 'phone', label: 'সরকারি ফোন নম্বর', type: 'text', placeholder: '01320123456' },
+                { key: 'dutyPhone', label: 'ডিউটি অফিসারের নম্বর', type: 'text', placeholder: '01320123457' },
+                { key: 'emergencyContact', label: 'জরুরি যোগাযোগ', type: 'text', placeholder: '৯৯৯' }
+            ],
+            bus: [
+                { key: 'title', label: 'বাস কোম্পানির নাম', type: 'text', placeholder: 'পাবনা এক্সপ্রেস / ঈগল' },
+                { key: 'counterName', label: 'কাউন্টারের নাম', type: 'text', placeholder: 'ঈশ্বরদী বাইপাস কাউন্টার' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'ঈশ্বরদী বাস টার্মিনাল' },
+                { key: 'phone', label: 'মোবাইল নম্বর', type: 'text', placeholder: '01711223344' },
+                { key: 'route', label: 'যাত্রার রুট', type: 'text', placeholder: 'ঈশ্বরদী - ঢাকা' },
+                { key: 'departureTime', label: 'বাস ছাড়ার সময়', type: 'text', placeholder: 'সকাল ৮টা, ১০টা, রাত ১০টা' },
+                { key: 'fare', label: 'ভাড়া', type: 'text', placeholder: '৫০০ টাকা' },
+                { key: 'ticketLink', label: 'টিকিট লিংক', type: 'text', placeholder: 'online ticket url' }
+            ],
+            train: [
+                { key: 'title', label: 'ট্রেনের নাম', type: 'text', placeholder: 'পদ্মা এক্সপ্রেস' },
+                { key: 'trainNo', label: 'ট্রেন নম্বর', type: 'text', placeholder: '৭৫৯' },
+                { key: 'fromStation', label: 'যাত্রার স্টেশন', type: 'text', placeholder: 'ঈশ্বরদী জংশন' },
+                { key: 'toStation', label: 'গন্তব্য স্টেশন', type: 'text', placeholder: 'কমলাপুর, ঢাকা' },
+                { key: 'departureTime', label: 'ছাড়ার সময়', type: 'text', placeholder: 'সকাল ৬:৩০ মিনিট' },
+                { key: 'arrivalTime', label: 'পৌঁছানোর সময়', type: 'text', placeholder: 'দুপুর ১২:০০ টা' },
+                { key: 'offDay', label: 'সাপ্তাহিক বন্ধের দিন', type: 'text', placeholder: 'মঙ্গলবার' }
+            ],
+            car: [
+                { key: 'title', label: 'মালিকের নাম', type: 'text', placeholder: 'মোঃ আলমগীর হোসেন' },
+                { key: 'vehicleType', label: 'গাড়ির ধরন', type: 'text', placeholder: 'প্রাইভেট কার / নোয়া' },
+                { key: 'vehicleModel', label: 'গাড়ির মডেল', type: 'text', placeholder: 'Toyota Noah 2022' },
+                { key: 'phone', label: 'যোগাযোগ নম্বর', type: 'text', placeholder: '01811223344' },
+                { key: 'location', label: 'গাড়ির অবস্থান', type: 'text', placeholder: 'ঈশ্বরদী পৌর এলাকা' },
+                { key: 'fare', label: 'ভাড়া', type: 'text', placeholder: 'আলোচনা সাপেক্ষে / ৩০০০ টাকা দিন' },
+                { key: 'driverStatus', label: 'চালকসহ নাকি চালক ছাড়া', type: 'text', placeholder: 'চালকসহ' },
+                { key: 'image', label: 'গাড়ির ছবি', type: 'image', placeholder: 'ইমেজ URL' }
+            ],
+            courier: [
+                { key: 'title', label: 'প্রতিষ্ঠানের নাম', type: 'text', placeholder: 'সুন্দরবন কুরিয়ার সার্ভিস' },
+                { key: 'branchName', label: 'শাখার নাম', type: 'text', placeholder: 'ঈশ্বরদী শাখা' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'স্টেশন রোড' },
+                { key: 'phone', label: 'মোবাইল নম্বর', type: 'text', placeholder: '01711223344' },
+                { key: 'serviceType', label: 'সার্ভিসের ধরন', type: 'text', placeholder: 'পার্সেল, ডকুমেন্ট, ক্যাশ অন ডেলিভারি' },
+                { key: 'deliveryTime', label: 'ডেলিভারি সময়', type: 'text', placeholder: '২৪ - ৪৮ ঘণ্টা' },
+                { key: 'charge', label: 'চার্জ', type: 'text', placeholder: '১০০ টাকা থেকে শুরু' },
+                { key: 'homePickup', label: 'হোম পিকআপ সুবিধা', type: 'text', placeholder: 'রয়েছে' }
+            ],
+            tourist: [
+                { key: 'title', label: 'স্থানের নাম', type: 'text', placeholder: 'হার্ডিঞ্জ ব্রিজ ও পাকশী রিক্রিয়েশন পার্ক' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'পাকশী, ঈশ্বরদী' },
+                { key: 'description', label: 'বিস্তারিত বর্ণনা', type: 'text', placeholder: 'ঐতিহাসিক ব্রিটিশ আমলের রেল সেতু...' },
+                { key: 'mapLink', label: 'Google Maps লোকেশন', type: 'text', placeholder: 'maps url' },
+                { key: 'entryFee', label: 'প্রবেশ ফি', type: 'text', placeholder: 'বিনামূল্যে / ৫০ টাকা' },
+                { key: 'timing', label: 'খোলার সময়', type: 'text', placeholder: 'সবসময় খোলা' },
+                { key: 'image', label: 'ছবি', type: 'image', placeholder: 'ইমেজ URL' }
+            ],
+            education: [
+                { key: 'title', label: 'প্রতিষ্ঠানের নাম', type: 'text', placeholder: 'ঈশ্বরদী সরকারি কলেজ' },
+                { key: 'institutionType', label: 'প্রতিষ্ঠানের ধরন', type: 'text', placeholder: 'কলেজ / স্কুল / মাদ্রাসা' },
+                { key: 'headName', label: 'প্রধানের নাম', type: 'text', placeholder: 'অধ্যক্ষ মহোদয়' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'কলেজ রোড' },
+                { key: 'phone', label: 'মোবাইল নম্বর', type: 'text', placeholder: '073150123' },
+                { key: 'eiinCode', label: 'EIIN বা প্রতিষ্ঠান কোড', type: 'text', placeholder: '১২৩৪৫৬' },
+                { key: 'educationLevel', label: 'শিক্ষার স্তর', type: 'text', placeholder: 'উচ্চ মাধ্যমিক ও ডিগ্রি' },
+                { key: 'admissionInfo', label: 'ভর্তি সংক্রান্ত তথ্য', type: 'text', placeholder: 'অনলাইন আবেদন চলমান' },
+                { key: 'website', label: 'ওয়েবসাইট', type: 'text', placeholder: 'college.edu.bd' }
+            ],
+            tuition: [
+                { key: 'title', label: 'শিক্ষক বা প্রতিষ্ঠানের নাম', type: 'text', placeholder: 'শরিফুল ইসলাম (পাবনা বিশ্ববিদ্যালয়)' },
+                { key: 'subjects', label: 'বিষয়', type: 'text', placeholder: 'গণিত ও পদার্থবিজ্ঞান' },
+                { key: 'classes', label: 'শ্রেণি', type: 'text', placeholder: 'ষষ্ঠ - দ্বাদশ শ্রেণি' },
+                { key: 'qualification', label: 'শিক্ষাগত যোগ্যতা', type: 'text', placeholder: 'বিএসসি (অনার্স), এমএসসি' },
+                { key: 'experience', label: 'অভিজ্ঞতা', type: 'text', placeholder: '৫ বছরের অভিজ্ঞতা' },
+                { key: 'medium', label: 'পড়ানোর মাধ্যম', type: 'text', placeholder: 'বাংলা ও ইংরেজি ভার্সন' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'ঈশ্বরদী পৌর এলাকা' },
+                { key: 'phone', label: 'যোগাযোগ নম্বর', type: 'text', placeholder: '01711223344' },
+                { key: 'salary', label: 'বেতন', type: 'text', placeholder: 'আলোচনা সাপেক্ষে' }
+            ],
+            lawyer: [
+                { key: 'title', label: 'আইনজীবীর নাম', type: 'text', placeholder: 'এডভোকেট মোঃ রফিকুল ইসলাম' },
+                { key: 'designation', label: 'পদবি', type: 'text', placeholder: 'জজ কোর্ট, পাবনা' },
+                { key: 'qualification', label: 'শিক্ষাগত যোগ্যতা', type: 'text', placeholder: 'এলএলবি (অনার্স), এলএলএম' },
+                { key: 'barCouncilInfo', label: 'বার কাউন্সিলের তথ্য', type: 'text', placeholder: 'বাংলাদেশ বার কাউন্সিল এনরোল্ড' },
+                { key: 'specialty', label: 'বিশেষজ্ঞ ক্ষেত্র', type: 'text', placeholder: 'দেওয়ানি ও ফৌজদারি মামলা' },
+                { key: 'address', label: 'চেম্বারের ঠিকানা', type: 'text', placeholder: 'ঈশ্বরদী বার এসোসিয়েশন ভবন' },
+                { key: 'phone', label: 'মোবাইল নম্বর', type: 'text', placeholder: '01811223344' },
+                { key: 'timing', label: 'বসার সময়সূচি', type: 'text', placeholder: 'বিকل ৩টা - সন্ধ্যা ৬টা' }
+            ],
+            job: [
+                { key: 'title', label: 'চাকরির পদের নাম', type: 'text', placeholder: 'অফিস সহকারী কাম কম্পিউটার অপারেটর' },
+                { key: 'companyName', label: 'প্রতিষ্ঠানের নাম', type: 'text', placeholder: 'ঈশ্বরদী পৌরসভা' },
+                { key: 'jobType', label: 'চাকরির ধরন', type: 'text', placeholder: 'ফুল টাইম / সরকারি' },
+                { key: 'qualification', label: 'শিক্ষাগত যোগ্যতা', type: 'text', placeholder: 'এইচএসসি / স্নাতক' },
+                { key: 'experience', label: 'অভিজ্ঞতা', type: 'text', placeholder: 'অভিজ্ঞতা প্রয়োজন নেই' },
+                { key: 'salary', label: 'বেতন', type: 'text', placeholder: 'জাতীয় বেতন স্কেল অনুযায়ী' },
+                { key: 'workplace', label: 'কর্মস্থল', type: 'text', placeholder: 'ঈশ্বরদী, পাবনা' },
+                { key: 'deadline', label: 'আবেদনের শেষ তারিখ', type: 'text', placeholder: '৩০ জানুয়ারি ২০২৬' },
+                { key: 'applyLink', label: 'আবেদন লিংক', type: 'text', placeholder: 'apply url' }
+            ],
+            buysell: [
+                { key: 'title', label: 'পণ্যের নাম', type: 'text', placeholder: 'স্মার্টফোন (Redmi Note 12)' },
+                { key: 'productCategory', label: 'পণ্যের ক্যাটাগরি', type: 'text', placeholder: 'ইলেকট্রনিক্স / বাইক / মোবাইল' },
+                { key: 'price', label: 'দাম', type: 'text', placeholder: '১৫,০০০ টাকা' },
+                { key: 'condition', label: 'নতুন বা পুরাতন', type: 'text', placeholder: 'ব্যবহৃত (Used) ভালো কন্ডিশন' },
+                { key: 'description', label: 'বিবরণ', type: 'text', placeholder: 'বক্স ও চার্জারসহ সব আছে' },
+                { key: 'sellerName', label: 'বিক্রেতার নাম', type: 'text', placeholder: 'মোঃ নাজমুল হাসান' },
+                { key: 'address', label: 'এলাকা', type: 'text', placeholder: 'ঈশ্বরদী রেলগেট' },
+                { key: 'phone', label: 'যোগাযোগ নম্বর', type: 'text', placeholder: '01711223344' },
+                { key: 'image', label: 'পণ্যের ছবি', type: 'image', placeholder: 'ইমেজ URL' }
+            ],
+            tolet: [
+                { key: 'title', label: 'বাড়িওয়ালার নাম', type: 'text', placeholder: 'আলহাজ্ব মকবুল হোসেন' },
+                { key: 'houseType', label: 'বাসার ধরন', type: 'text', placeholder: '৩ তলার নিচতলা (ফ্যামিলি বাসা)' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'আড়মবাড়িয়া, ঈশ্বরদী' },
+                { key: 'rooms', label: 'রুম সংখ্যা', type: 'text', placeholder: '৩টি বেডরুম, ২ ড্রয়িং' },
+                { key: 'bathrooms', label: 'বাথরুম সংখ্যা', type: 'text', placeholder: '২টি বাথরুম' },
+                { key: 'rent', label: 'ভাড়া', type: 'text', placeholder: '১০,০০০ টাকা' },
+                { key: 'advance', label: 'অগ্রিম', type: 'text', placeholder: '২০,০০০ টাকা' },
+                { key: 'utilities', label: 'গ্যাস-পানি-বিদ্যুৎ সুবিধা', type: 'text', placeholder: 'প্রিপেইড মিটার, সিলিন্ডার গ্যাস' },
+                { key: 'availableDate', label: 'বাসা পাওয়ার তারিখ', type: 'text', placeholder: 'আগামী ১ তারিখ থেকে' },
+                { key: 'phone', label: 'যোগাযোগ নম্বর', type: 'text', placeholder: '01711223344' },
+                { key: 'image', label: 'বাসার ছবি', type: 'image', placeholder: 'ইমেজ URL' }
+            ],
+            hotel: [
+                { key: 'title', label: 'প্রতিষ্ঠানের নাম', type: 'text', placeholder: 'হোটেল গ্র্যান্ড প্যালেস এন্ড রেস্টুরেন্ট' },
+                { key: 'placeType', label: 'প্রতিষ্ঠানের ধরন', type: 'text', placeholder: 'আবাসিক হোটেল ও রেস্তোরাঁ' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'স্টেশন রোড, ঈশ্বরদী' },
+                { key: 'phone', label: 'মোবাইল নম্বর', type: 'text', placeholder: '01711223344' },
+                { key: 'menuList', label: 'খাবারের তালিকা / মেনু', type: 'text', placeholder: 'বিরিয়ানি, কাবাব, থাই স্যুপ' },
+                { key: 'priceList', label: 'মূল্যতালিকা', type: 'text', placeholder: 'সুলভ মূল্যে মানসম্মত খাবার' },
+                { key: 'timing', label: 'খোলার সময়', type: 'text', placeholder: 'সকাল ৭টা - রাত ১১টা' },
+                { key: 'roomFacility', label: 'আবাসিক সুবিধা', type: 'text', placeholder: 'এসি/নন-এসি রুম উপলব্ধ' },
+                { key: 'image', label: 'ছবি', type: 'image', placeholder: 'ইমেজ URL' }
+            ],
+            history: [
+                { key: 'title', label: 'ঐতিহাসিক স্থানের নাম', type: 'text', placeholder: 'ঈশ্বরদী রেলওয়ে জংশন' },
+                { key: 'address', label: 'অবস্থান', type: 'text', placeholder: 'ঈশ্বরদী শহর' },
+                { key: 'description', label: 'বিস্তারিত ইতিহাস', type: 'text', placeholder: 'ব্রিটিশ আমলে প্রতিষ্ঠিত দেশের বৃহত্তম জংশন...' },
+                { key: 'image', label: 'ছবি', type: 'image', placeholder: 'ইমেজ URL' }
+            ]
+        };
+
         function openAddEntryModal() {
             if (!isAdminLoggedIn) {
                 alert('অনুমতি নেই!');
                 return;
             }
             currentEditEntryId = null;
-            document.getElementById('entry-modal-title').innerText = 'নতুন তথ্য যোগ করুন (অ্যাডমিন)';
-            document.getElementById('entry-title').value = '';
-            document.getElementById('entry-subtitle').value = '';
-            document.getElementById('entry-address').value = '';
-            document.getElementById('entry-phone').value = '';
-            document.getElementById('entry-timing').value = '';
+            const catId = document.getElementById('admin-category-select').value;
+            const catObj = categories.find(c => c.id === catId);
+            document.getElementById('entry-modal-title').innerText = `${catObj ? catObj.title : 'ক্যাটাগরি'} - নতুন তথ্য যোগ করুন`;
+            
+            renderDynamicFormFields(catId, {});
             document.getElementById('admin-entry-modal').classList.remove('hidden');
         }
 
@@ -1645,28 +1913,67 @@
 
             currentEditEntryId = entryId;
             document.getElementById('admin-category-select').value = catId;
-            document.getElementById('entry-modal-title').innerText = 'তথ্য সংশোধন করুন (অ্যাডমিন)';
-            document.getElementById('entry-title').value = entry.title;
-            document.getElementById('entry-subtitle').value = entry.subtitle;
-            document.getElementById('entry-address').value = entry.address;
-            document.getElementById('entry-phone').value = entry.phone;
-            document.getElementById('entry-timing').value = entry.timing || '';
+            const catObj = categories.find(c => c.id === catId);
+            document.getElementById('entry-modal-title').innerText = `${catObj ? catObj.title : 'ক্যাটাগরি'} - তথ্য সংশোধন করুন`;
+            
+            renderDynamicFormFields(catId, entry);
             document.getElementById('admin-entry-modal').classList.remove('hidden');
         }
 
-        function saveServiceEntry() {
+        function renderDynamicFormFields(catId, data) {
+            const container = document.getElementById('dynamic-fields-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const fields = categoryFieldsConfig[catId] || [
+                { key: 'title', label: 'নাম / শিরোনাম', type: 'text', placeholder: 'নাম লিখুন' },
+                { key: 'address', label: 'ঠিকানা', type: 'text', placeholder: 'ঠিকানা লিখুন' },
+                { key: 'phone', label: 'মোবাইল নম্বর', type: 'text', placeholder: 'মোবাইল নম্বর লিখুন' }
+            ];
+
+            fields.forEach(f => {
+                const val = data[f.key] || '';
+                const div = document.createElement('div');
+                if (f.type === 'image') {
+                    div.innerHTML = `
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">${f.label} *</label>
+                        <input type="text" id="dyn-field-${f.key}" value="${val}" placeholder="${f.placeholder}" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 mb-1.5">
+                        <input type="file" accept="image/*" onchange="handleDynFile(event, '${f.key}')" class="w-full text-xs text-slate-500 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-cyan-50 file:text-cyan-700 cursor-pointer">
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">${f.label}</label>
+                        <input type="text" id="dyn-field-${f.key}" value="${val}" placeholder="${f.placeholder}" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                    `;
+                }
+                container.appendChild(div);
+            });
+        }
+
+        function handleDynFile(event, key) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const input = document.getElementById(`dyn-field-${key}`);
+                    if (input) input.value = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveDynamicServiceEntry() {
             if (!isAdminLoggedIn) return;
             const catId = document.getElementById('admin-category-select').value;
-            const title = document.getElementById('entry-title').value.trim();
-            const subtitle = document.getElementById('entry-subtitle').value.trim();
-            const address = document.getElementById('entry-address').value.trim();
-            const phone = document.getElementById('entry-phone').value.trim();
-            const timing = document.getElementById('entry-timing').value.trim();
+            const fields = categoryFieldsConfig[catId] || [{ key: 'title', label: 'নাম' }, { key: 'address', label: 'ঠিকানা' }, { key: 'phone', label: 'মোবাইল' }];
 
-            if (!title || !phone || !address) {
-                alert('দয়া করে নাম, মোবাইল নম্বর এবং ঠিকানা পূরণ করুন।');
-                return;
-            }
+            let entryData = { id: currentEditEntryId || ('e_' + Date.now()) };
+
+            fields.forEach(f => {
+                const el = document.getElementById(`dyn-field-${f.key}`);
+                const val = el ? el.value.trim() : '';
+                entryData[f.key] = val;
+            });
 
             if (!serviceEntries[catId]) {
                 serviceEntries[catId] = [];
@@ -1676,18 +1983,10 @@
                 const entries = serviceEntries[catId];
                 const index = entries.findIndex(e => e.id === currentEditEntryId);
                 if (index !== -1) {
-                    entries[index] = { id: currentEditEntryId, title, subtitle, address, phone, timing };
+                    entries[index] = entryData;
                 }
             } else {
-                const newEntry = {
-                    id: 'e_' + Date.now(),
-                    title,
-                    subtitle,
-                    address,
-                    phone,
-                    timing
-                };
-                serviceEntries[catId].push(newEntry);
+                serviceEntries[catId].push(entryData);
             }
 
             localStorage.setItem('site_entries', JSON.stringify(serviceEntries));
