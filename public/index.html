@@ -31,6 +31,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Firebase SDK Compat CDN -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+
     <style>
         body {
             font-family: 'Hind Siliguri', 'Poppins', sans-serif;
@@ -180,7 +187,7 @@
                 </button>
             </div>
 
-            <!-- HERO CAROUSEL BANNER (Rotating every 5s with cover, blur & 75-80% light/gray gradient overlay) -->
+            <!-- HERO CAROUSEL BANNER (Rotating every 5 seconds with cover, NO BLUR, crystal clear images) -->
             <div class="relative rounded-2xl overflow-hidden shadow-md h-44 bg-slate-200 dark:bg-slate-800">
                 <div id="carousel-container" class="relative w-full h-full">
                     <!-- Dynamic Banners injected via JS -->
@@ -294,7 +301,7 @@
             <div class="flex items-center justify-between bg-cyan-600 text-white p-4 rounded-2xl shadow-md">
                 <div class="flex items-center space-x-2">
                     <i class="fa-solid fa-user-shield text-lg"></i>
-                    <h2 class="font-bold text-base">অ্যাডমিন কন্ট্রোল প্যানেল</h2>
+                    <h2 class="font-bold text-base">অ্যাডমিন কন্ট্রোল প্যানেল (রিয়েল-টাইম ক্লাউড)</h2>
                 </div>
                 <button onclick="logoutAdmin()" class="bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition">
                     লগআউট
@@ -311,7 +318,7 @@
                     <!-- Banner editor injected via JS -->
                 </div>
                 <button onclick="saveBanners()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl shadow transition">
-                    ব্যানার পরিবর্তন সংরক্ষণ করুন
+                    ব্যানার ক্লাউডে সংরক্ষণ করুন
                 </button>
             </div>
 
@@ -328,7 +335,7 @@
                     <input type="text" id="dev-photo" placeholder="ছবির URL" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2 mb-1.5">
                     <input type="file" accept="image/*" onchange="handleDevFile(event)" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-cyan-50 file:text-cyan-700 hover:file:bg-cyan-100 cursor-pointer">
                 </div>
-                <button onclick="saveDeveloperInfo()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold py-2.5 rounded-xl shadow transition">ডেভেলপার তথ্য সংরক্ষণ করুন</button>
+                <button onclick="saveDeveloperInfo()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold py-2.5 rounded-xl shadow transition">ডেভেলপার তথ্য ক্লাউডে সংরক্ষণ করুন</button>
             </div>
 
             <!-- Notice Board Management Section -->
@@ -482,7 +489,7 @@
         </div>
     </div>
 
-    <!-- ADMIN LOGIN MODAL -->
+    <!-- ADMIN LOGIN MODAL WITH FIREBASE AUTH -->
     <div id="admin-login-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl shadow-2xl p-6 relative">
             <button onclick="closeAdminLoginModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600">
@@ -492,16 +499,20 @@
                 <div class="w-14 h-14 rounded-2xl bg-cyan-100 dark:bg-cyan-950 text-cyan-600 flex items-center justify-center mx-auto mb-3 text-2xl shadow-inner">
                     <i class="fa-solid fa-user-shield"></i>
                 </div>
-                <h3 class="font-bold text-lg">অ্যাডমিন প্যানেল লগইন</h3>
-                <p class="text-xs text-slate-500">গোপন পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
+                <h3 class="font-bold text-lg">অ্যাডমিন ফায়ারবেস লগইন</h3>
+                <p class="text-xs text-slate-500">ফায়ারবেস অ্যাকাউন্ট দিয়ে প্রবেশ করুন</p>
             </div>
             <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">অ্যাডমিন ইমেইল</label>
+                    <input type="email" id="admin-email-input" placeholder="admin@ishwardi.com" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">পাসওয়ার্ড</label>
                     <input type="password" id="admin-password-input" placeholder="পাসওয়ার্ড লিখুন..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
                 </div>
-                <button onclick="verifyAdminLogin()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 rounded-xl shadow-md transition">
-                    প্রবেশ করুন
+                <button onclick="verifyFirebaseAdminLogin()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 rounded-xl shadow-md transition">
+                    ফায়ারবেসে প্রবেশ করুন
                 </button>
             </div>
         </div>
@@ -519,7 +530,7 @@
                 <!-- Dynamically rendered based on selected category -->
             </div>
             <button onclick="saveDynamicServiceEntry()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 rounded-xl shadow-md transition mt-4">
-                তথ্য সংরক্ষণ করুন
+                ক্লাউডে রিয়েল-টাইমে সংরক্ষণ করুন
             </button>
         </div>
     </div>
@@ -544,7 +555,7 @@
                     <input type="text" id="ad-phone" placeholder="যেমন: 01711223344" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">ছবির URL অথবা আপলোড করুন *</label>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">ছবির URL অথবা ফায়ারবেসে আপলোড করুন *</label>
                     <input type="text" id="ad-img" placeholder="ইমেজ URL" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 mb-1.5">
                     <input type="file" accept="image/*" onchange="handleAdFile(event)" class="w-full text-xs text-slate-500 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-cyan-50 file:text-cyan-700 cursor-pointer">
                 </div>
@@ -586,10 +597,27 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT APP LOGIC -->
+    <!-- JAVASCRIPT APP & FIREBASE LOGIC -->
     <script>
+        // --- FIREBASE INITIALIZATION & CONFIG ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyDummyKeyForIshwardiPortalApp12345",
+            authDomain: "ishwardi-portal.firebaseapp.com",
+            projectId: "ishwardi-portal",
+            storageBucket: "ishwardi-portal.appspot.com",
+            messagingSenderId: "1234567890",
+            appId: "1:1234567890:web:abcdef"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+        const storage = firebase.storage();
+
         // --- STATE & INITIAL DATA ---
-        let isAdminLoggedIn = localStorage.getItem('isAdminLoggedIn') === 'true';
+        let isAdminLoggedIn = false;
         let currentLang = localStorage.getItem('currentLang') || 'bn';
 
         let categories = [
@@ -622,30 +650,20 @@
             { title: 'লালন শাহ সেতু ও পাকশী এলাকা', titleEn: 'Lalon Shah Bridge & Pakshi Area', subtitle: 'পদ্মা নদীর ওপর অপরূপ সৌন্দর্য', subtitleEn: 'Exquisite beauty over Padma river', img: 'public/assets/aistudio/Screenshot_2026-12-23-19-10-25-783_com.miui.mediaviewer_upscaled_50c9aabc.jpeg' }
         ];
 
-        let banners = JSON.parse(localStorage.getItem('site_banners')) || defaultBanners;
-
-        let defaultNotices = [
-            { id: 'n1', text: 'আমাদের ঈশ্বরদী পোর্টালে সবাইকে স্বাগতম। জরুরি প্রয়োজনে নিচের ক্যাটাগরিগুলো ব্যবহার করুন।' }
-        ];
-        let notices = JSON.parse(localStorage.getItem('site_notices')) || defaultNotices;
-
-        let defaultAds = [
+        let banners = defaultBanners;
+        let notices = [{ id: 'n1', text: 'আমাদের ঈশ্বরদী পোর্টালে সবাইকে স্বাগতম। জরুরি প্রয়োজনে নিচের ক্যাটাগরিগুলো ব্যবহার করুন।' }];
+        let ads = [
             { id: 'ad1', title: 'মেগা ডিসকাউন্ট অফার - ঈশ্বরদী ইলেকট্রনিক্স', description: 'সকল ফ্রিজ ও এসিতে ১৫% পর্যন্ত ছাড় চলছে। আজই ভিজিট করুন।', image: 'https://images.unsplash.com/photo-1555529771-835f59fc5efe?auto=format&fit=crop&w=800&q=80', phone: '01711223344' }
         ];
-        let ads = JSON.parse(localStorage.getItem('site_ads')) || defaultAds;
-
-        let defaultMarketplace = [
+        let marketplace = [
             { id: 'mp1', title: 'ব্যবহৃত বাইক বিক্রি হবে (Yamaha FZ)', price: '১,৫০,০০০ টাকা', description: 'ভালো কন্ডিশন, কাগজ আপডেট, সরাসরি দেখতে কল করুন।', image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80', phone: '01811223344' }
         ];
-        let marketplace = JSON.parse(localStorage.getItem('site_marketplace')) || defaultMarketplace;
-
-        let defaultDeveloper = {
+        let developerInfo = {
             name: 'ABIR',
             subtitle: 'CREATE By ABIR',
             photo: 'public/assets/aistudio/IMG-20260808-WA0031_70b5a0e6.jpg',
             bio: 'স্থানীয় জনগণের সুবিধার্থে তৈরি ডিজিটাল ইনফরমেশন পোর্টাল।'
         };
-        let developerInfo = JSON.parse(localStorage.getItem('site_developer')) || defaultDeveloper;
 
         let defaultEntries = {
             doctor: [
@@ -658,11 +676,11 @@
                 { id: 'p1', title: 'ঈশ্বরদী থানা', officerName: 'ওসি মহোদয়', address: 'স্টেশন রোড', phone: '01320123456', dutyPhone: '01320123457', emergencyContact: '৯৯৯ / কন্ট্রোল রুম', timing: '২৪ ঘণ্টা' }
             ],
             ambulance: [
-                { id: 'title', title: 'আল-মদিনা এম্বুলেন্স সার্ভিস', owner: 'রহিম মিয়া', vehicleType: 'এসি ও নন-এসি হাইয়েস', phone: '01799001122', serviceArea: 'ঈশ্বরদী ও পাবনা জেলা', fareDetails: 'প্রতি কিলোমিটার ২০ টাকা', is24Hours: 'হ্যাঁ' }
+                { id: 'a1', title: 'আল-মদিনা এম্বুলেন্স সার্ভিস', owner: 'রহিম মিয়া', vehicleType: 'এসি ও নন-এসি হাইয়েস', phone: '01799001122', serviceArea: 'ঈশ্বরদী ও পাবনা জেলা', fareDetails: 'প্রতি কিলোমিটার ২০ টাকা', is24Hours: 'হ্যাঁ' }
             ]
         };
 
-        let serviceEntries = JSON.parse(localStorage.getItem('site_entries')) || defaultEntries;
+        let serviceEntries = {};
 
         let currentActiveCategory = null;
         let currentEditEntryId = null;
@@ -734,6 +752,122 @@
             }
         };
 
+        // --- REAL-TIME FIRESTORE LISTENERS (onSnapshot) ---
+        function initFirebaseListeners() {
+            auth.onAuthStateChanged(user => {
+                isAdminLoggedIn = !!user;
+                updateAdminUIState();
+            });
+
+            // 1. Banners Listener
+            db.collection('portal_config').doc('banners').onSnapshot(doc => {
+                if (doc.exists && doc.data().items) {
+                    banners = doc.data().items;
+                } else {
+                    db.collection('portal_config').doc('banners').set({ items: defaultBanners });
+                }
+                renderBanners();
+                if (isAdminLoggedIn) renderBannerAdminList();
+            }, err => console.log('Banners sync error'));
+
+            // 2. Notices Listener
+            db.collection('portal_config').doc('notices').onSnapshot(doc => {
+                if (doc.exists && doc.data().items) {
+                    notices = doc.data().items;
+                } else {
+                    db.collection('portal_config').doc('notices').set({ items: notices });
+                }
+                renderNoticesTicker();
+                if (isAdminLoggedIn) renderAdminNotices();
+            }, err => console.log('Notices sync error'));
+
+            // 3. Developer Info Listener
+            db.collection('portal_config').doc('developer').onSnapshot(doc => {
+                if (doc.exists) {
+                    developerInfo = doc.data();
+                } else {
+                    db.collection('portal_config').doc('developer').set(developerInfo);
+                }
+                renderProfileDeveloper();
+                if (isAdminLoggedIn) renderDeveloperAdminInputs();
+            }, err => console.log('Developer sync error'));
+
+            // 4. Ads Listener
+            db.collection('portal_ads').onSnapshot(snapshot => {
+                let list = [];
+                snapshot.forEach(doc => {
+                    list.push({ id: doc.id, ...doc.data() });
+                });
+                if (list.length > 0) {
+                    ads = list;
+                } else {
+                    defaultAds.forEach(ad => db.collection('portal_ads').doc(ad.id).set(ad));
+                }
+                renderAds();
+                if (isAdminLoggedIn) renderAdminAds();
+            }, err => console.log('Ads sync error'));
+
+            // 5. Marketplace Listener
+            db.collection('portal_marketplace').onSnapshot(snapshot => {
+                let list = [];
+                snapshot.forEach(doc => {
+                    list.push({ id: doc.id, ...doc.data() });
+                });
+                if (list.length > 0) {
+                    marketplace = list;
+                } else {
+                    defaultMarketplace.forEach(mp => db.collection('portal_marketplace').doc(mp.id).set(mp));
+                }
+                renderMarketplace();
+                if (isAdminLoggedIn) renderAdminMarketplace();
+            }, err => console.log('Marketplace sync error'));
+
+            // 6. Service Entries Listeners for all categories (Real-time sync on add/remove)
+            categories.forEach(cat => {
+                db.collection('portal_entries_' + cat.id).onSnapshot(snapshot => {
+                    let list = [];
+                    snapshot.forEach(doc => {
+                        list.push({ id: doc.id, ...doc.data() });
+                    });
+                    
+                    serviceEntries[cat.id] = list;
+
+                    // If empty and default entries exist, seed them once
+                    if (list.length === 0 && defaultEntries[cat.id] && !window['seeded_' + cat.id]) {
+                        window['seeded_' + cat.id] = true;
+                        defaultEntries[cat.id].forEach(entry => {
+                            db.collection('portal_entries_' + cat.id).doc(entry.id).set(entry);
+                        });
+                    }
+
+                    renderCategories(categories);
+                    renderEmergencyList();
+                    if (currentActiveCategory && currentActiveCategory.id === cat.id) {
+                        renderModalEntries();
+                    }
+                    if (isAdminLoggedIn) renderAdminCategoryEntries();
+                }, err => console.log(`Category ${cat.id} sync error`));
+            });
+        }
+
+        // --- FIREBASE STORAGE UPLOAD HELPER ---
+        async function uploadFileToFirebaseStorage(file, folderName) {
+            try {
+                const filename = folderName + '_' + Date.now() + '_' + file.name;
+                const storageRef = storage.ref().child(filename);
+                const snapshot = await storageRef.put(file);
+                const downloadURL = await snapshot.ref.getDownloadURL();
+                return downloadURL;
+            } catch (err) {
+                console.error('Storage upload error, using local fallback:', err);
+                return new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = e => resolve(e.target.result);
+                    reader.readAsDataURL(file);
+                });
+            }
+        }
+
         // --- INITIALIZATION ---
         window.onload = function() {
             initDarkMode();
@@ -746,133 +880,407 @@
             setupCarouselAutoSlide();
             populateAdminCategorySelect();
             updateTranslations();
+            initFirebaseListeners();
         };
 
-        function updateAdminUIState() {
-            const adminBadge = document.getElementById('admin-badge');
-            const sidebarBtn = document.getElementById('sidebar-admin-btn-text');
-            const profileBtn = document.getElementById('profile-admin-btn-text');
-
-            if (isAdminLoggedIn) {
-                if (adminBadge) adminBadge.classList.remove('hidden');
-                if (adminBadge) adminBadge.classList.add('flex');
-                if (sidebarBtn) sidebarBtn.innerText = currentLang === 'bn' ? 'অ্যাডমিন প্যানেল' : 'Admin Panel';
-                if (profileBtn) profileBtn.innerText = dict[currentLang].adminBtn;
-            } else {
-                if (adminBadge) adminBadge.classList.add('hidden');
-                if (adminBadge) adminBadge.classList.remove('flex');
-                if (sidebarBtn) sidebarBtn.innerText = currentLang === 'bn' ? 'অ্যাডমিন প্যানেল লগইন' : 'Admin Login';
-                if (profileBtn) profileBtn.innerText = dict[currentLang].adminBtn;
-            }
+        // --- UI RENDER FUNCTIONS ---
+        function renderCategories(catList) {
+            const grid = document.getElementById('category-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            catList.forEach(cat => {
+                const displayTitle = currentLang === 'en' ? (cat.titleEn || cat.title) : cat.title;
+                const count = (serviceEntries[cat.id] || []).length;
+                const btn = document.createElement('button');
+                btn.onclick = () => openCategoryModal(cat);
+                btn.className = "bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 rounded-2xl p-3 flex flex-col items-center text-center shadow-sm hover:border-cyan-500 hover:shadow transition group";
+                btn.innerHTML = `
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl mb-2 group-hover:bg-cyan-600 group-hover:text-white transition shadow-inner">
+                        <i class="fa-solid ${cat.icon}"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-800 dark:text-slate-100 line-clamp-1">${displayTitle}</span>
+                    <span class="text-[10px] text-slate-400 mt-0.5">${count}টি</span>
+                `;
+                grid.appendChild(btn);
+            });
         }
 
-        // --- DARK MODE ---
-        function initDarkMode() {
-            if (localStorage.getItem('theme') === 'dark') {
-                document.documentElement.classList.add('dark');
-                document.getElementById('theme-icon').className = 'fa-solid fa-sun text-yellow-400';
-            }
+        function renderNoticesTicker() {
+            const ticker = document.getElementById('notice-ticker-content');
+            if (!ticker) return;
+            const noticeTexts = notices.map(n => n.text).join('   ***   ');
+            ticker.innerText = noticeTexts;
         }
 
-        function toggleDarkMode() {
-            if (document.documentElement.classList.contains('dark')) {
-                document.documentElement.classList.remove('dark');
-                localStorage.setItem('theme', 'light');
-                document.getElementById('theme-icon').className = 'fa-solid fa-moon text-slate-700';
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
-                document.getElementById('theme-icon').className = 'fa-solid fa-sun text-yellow-400';
-            }
-        }
-
-        // --- LANGUAGE TOGGLE ---
-        function toggleLanguage() {
-            currentLang = currentLang === 'bn' ? 'en' : 'bn';
-            localStorage.setItem('currentLang', currentLang);
-            updateTranslations();
-        }
-
-        function updateTranslations() {
-            const t = dict[currentLang];
-            document.getElementById('app-title-text').innerText = t.appTitle;
-            document.getElementById('lang-btn').innerText = currentLang === 'bn' ? 'EN' : 'বাং';
+        function renderEmergencyList() {
+            const container = document.getElementById('emergency-list');
+            if (!container) return;
+            container.innerHTML = '';
             
-            document.getElementById('lbl-home').innerText = t.navHome;
-            document.getElementById('lbl-emergency').innerText = t.navEmergency;
-            document.getElementById('lbl-search').innerText = t.navSearch;
-            document.getElementById('lbl-area').innerText = t.navArea;
-            document.getElementById('lbl-profile').innerText = t.navProfile;
-
-            document.getElementById('live-search').placeholder = t.searchPlaceholder;
-            
-            document.getElementById('lbl-ads').innerText = t.adsBtn;
-            document.getElementById('lbl-mp').innerText = t.marketplaceBtn;
-            document.getElementById('lbl-emg-call').innerText = t.emergencyBtn;
-
-            document.getElementById('lbl-categories').innerText = t.categoriesHeader;
-            document.getElementById('category-count').innerText = t.allCount;
-
-            const profileAdminBtn = document.getElementById('profile-admin-btn-text');
-            if (profileAdminBtn) profileAdminBtn.innerText = t.adminBtn;
-
-            document.getElementById('lbl-notice-badge').innerText = t.noticeLabel;
-
-            document.getElementById('lbl-emergency-title').innerHTML = `<i class="fa-solid fa-phone-volume text-rose-500"></i><span>${t.emgTitle}</span>`;
-            document.getElementById('lbl-emergency-desc').innerText = t.emgDesc;
-
-            document.getElementById('lbl-search-title').innerHTML = `<i class="fa-solid fa-search text-cyan-600"></i><span>${t.searchTitle}</span>`;
-            document.getElementById('lbl-search-prompt').innerText = t.searchPrompt;
-
-            document.getElementById('lbl-area-title').innerHTML = `<i class="fa-solid fa-landmark text-amber-500"></i><span>${t.areaTitle}</span>`;
-            document.getElementById('lbl-area-h1').innerText = t.areaH1;
-            document.getElementById('lbl-area-p1').innerText = t.areaP1;
-            document.getElementById('lbl-area-h2').innerText = t.areaH2;
-            document.getElementById('lbl-area-p2').innerText = t.areaP2;
-
-            document.getElementById('profile-app-title').innerText = t.profileAppTitle;
-            document.getElementById('profile-version').innerText = t.profileVersion;
-            document.getElementById('profile-dev-label').innerText = t.creatorLabel;
-            document.getElementById('profile-dev-bio').innerText = t.bioText;
-
-            document.getElementById('footer-copyright').innerText = t.footerCopyright;
-
-            updateAdminUIState();
-            renderCategories(categories);
-            renderBanners();
+            const emgCategories = ['police', 'ambulance', 'fire', 'hospital'];
+            emgCategories.forEach(catId => {
+                const entries = serviceEntries[catId] || [];
+                entries.forEach(e => {
+                    const title = e.title || e.name || 'জরুরি সেবা';
+                    const phone = e.phone || e.emergencyPhone || e.emergencyContact || '999';
+                    const card = document.createElement('div');
+                    card.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm flex items-center justify-between";
+                    card.innerHTML = `
+                        <div class="flex items-center space-x-3">
+                            <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800 dark:text-white">${title}</h4>
+                                <p class="text-xs text-slate-500">${e.address || e.serviceArea || 'ঈশ্বরদী'}</p>
+                                <p class="text-xs font-bold text-cyan-600 mt-0.5">${phone}</p>
+                            </div>
+                        </div>
+                        <a href="tel:${phone}" class="bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center space-x-1.5">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>কল</span>
+                        </a>
+                    `;
+                    container.appendChild(card);
+                });
+            });
         }
 
-        // --- SIDEBAR ---
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const backdrop = document.getElementById('sidebar-backdrop');
-            sidebar.classList.toggle('-translate-x-full');
-            backdrop.classList.toggle('hidden');
+        function renderAds() {
+            const container = document.getElementById('ads-container');
+            if (!container) return;
+            container.innerHTML = '';
+            if (ads.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">কোনো বিজ্ঞাপন নেই</p>`;
+                return;
+            }
+            ads.forEach(ad => {
+                const div = document.createElement('div');
+                div.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm space-y-2 pb-3";
+                div.innerHTML = `
+                    ${ad.image ? `<img src="${ad.image}" class="w-full h-36 object-cover" alt="Ad">` : ''}
+                    <div class="px-4 pt-2">
+                        <h4 class="font-bold text-sm text-slate-800 dark:text-white">${ad.title}</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${ad.description}</p>
+                        <div class="flex justify-between items-center mt-3 pt-2 border-t border-slate-100 dark:border-slate-700">
+                            <span class="text-xs font-bold text-cyan-600"><i class="fa-solid fa-phone"></i> ${ad.phone}</span>
+                            <a href="tel:${ad.phone}" class="bg-cyan-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">কল করুন</a>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
         }
 
-        // --- TAB NAVIGATION ---
-        function switchTab(tabName) {
-            const tabs = ['home', 'emergency', 'search', 'area', 'profile', 'admin'];
-            tabs.forEach(t => {
-                const el = document.getElementById(`tab-${t}`);
+        function renderMarketplace() {
+            const container = document.getElementById('marketplace-container');
+            if (!container) return;
+            container.innerHTML = '';
+            if (marketplace.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">মার্কেটপ্লেসে কোনো পণ্য নেই</p>`;
+                return;
+            }
+            marketplace.forEach(item => {
+                const div = document.createElement('div');
+                div.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm space-y-2 pb-3";
+                div.innerHTML = `
+                    ${item.image ? `<img src="${item.image}" class="w-full h-36 object-cover" alt="Product">` : ''}
+                    <div class="px-4 pt-2">
+                        <div class="flex justify-between items-start">
+                            <h4 class="font-bold text-sm text-slate-800 dark:text-white">${item.title}</h4>
+                            <span class="text-xs font-extrabold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-lg">${item.price}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${item.description}</p>
+                        <div class="flex justify-between items-center mt-3 pt-2 border-t border-slate-100 dark:border-slate-700">
+                            <span class="text-xs font-bold text-cyan-600"><i class="fa-solid fa-phone"></i> ${item.phone}</span>
+                            <a href="tel:${item.phone}" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">যোগাযোগ</a>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // --- HERO CAROUSEL (Rotating every 5s with cover, NO BLUR, crystal clear images) ---
+        function renderBanners() {
+            const container = document.getElementById('carousel-container');
+            const dots = document.getElementById('carousel-dots');
+            if (!container || !dots) return;
+            container.innerHTML = '';
+            dots.innerHTML = '';
+
+            banners.forEach((b, idx) => {
+                const displayTitle = currentLang === 'en' ? (b.titleEn || b.title) : b.title;
+                const displaySub = currentLang === 'en' ? (b.subtitleEn || b.subtitle) : b.subtitle;
+                const slide = document.createElement('div');
+                slide.className = `absolute inset-0 transition-opacity duration-700 ease-in-out ${idx === currentBannerIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'}`;
+                slide.style.backgroundImage = `url('${b.img}')`;
+                slide.style.backgroundSize = 'cover';
+                slide.style.backgroundPosition = 'center';
+                slide.innerHTML = `
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-4 z-10">
+                        <h3 class="text-white font-bold text-base drop-shadow-md">${displayTitle}</h3>
+                        <p class="text-slate-200 text-xs font-medium drop-shadow-md">${displaySub}</p>
+                    </div>
+                `;
+                container.appendChild(slide);
+
+                const dot = document.createElement('div');
+                dot.className = `w-2 h-2 rounded-full cursor-pointer transition ${idx === currentBannerIndex ? 'bg-cyan-500 w-5' : 'bg-white/60'}`;
+                dot.onclick = () => { currentBannerIndex = idx; renderBanners(); };
+                dots.appendChild(dot);
+            });
+        }
+
+        function setupCarouselAutoSlide() {
+            setInterval(() => {
+                currentBannerIndex = (currentBannerIndex + 1) % banners.length;
+                renderBanners();
+            }, 5000);
+        }
+
+        // --- NAVIGATION & TABS ---
+        function switchTab(tabId) {
+            ['home', 'emergency', 'search', 'area', 'profile', 'admin'].forEach(t => {
+                const el = document.getElementById('tab-' + t);
                 if (el) el.classList.add('hidden');
-                const navBtn = document.getElementById(`nav-${t}`);
-                if (navBtn) {
-                    navBtn.className = "flex flex-col items-center py-1.5 px-3 rounded-xl text-slate-500 hover:text-cyan-600 transition";
+                const navEl = document.getElementById('nav-' + t);
+                if (navEl) {
+                    navEl.classList.remove('text-cyan-600', 'dark:text-cyan-400');
+                    navEl.classList.add('text-slate-500');
                 }
             });
 
-            const targetTab = document.getElementById(`tab-${tabName}`);
+            const targetTab = document.getElementById('tab-' + tabId);
             if (targetTab) targetTab.classList.remove('hidden');
-
-            const activeNav = document.getElementById(`nav-${tabName}`);
-            if (activeNav) {
-                activeNav.className = "flex flex-col items-center py-1.5 px-3 rounded-xl text-cyan-600 dark:text-cyan-400 transition";
+            const targetNav = document.getElementById('nav-' + tabId);
+            if (targetNav) {
+                targetNav.classList.remove('text-slate-500');
+                targetNav.classList.add('text-cyan-600', 'dark:text-cyan-400');
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // --- ADMIN PANEL NAVIGATION HANDLER ---
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                icon.className = 'fa-solid fa-moon text-slate-700';
+            } else {
+                html.classList.add('dark');
+                html.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                icon.className = 'fa-solid fa-sun text-yellow-400';
+            }
+        }
+
+        function initDarkMode() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.documentElement.setAttribute('data-theme', 'dark');
+                const icon = document.getElementById('theme-icon');
+                if (icon) icon.className = 'fa-solid fa-sun text-yellow-400';
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'bn' ? 'en' : 'bn';
+            localStorage.setItem('currentLang', currentLang);
+            document.getElementById('lang-btn').innerText = currentLang === 'bn' ? 'EN' : 'বাং';
+            updateTranslations();
+            renderCategories(categories);
+            renderBanners();
+        }
+
+        function updateTranslations() {
+            const d = dict[currentLang];
+            document.getElementById('app-title-text').innerText = d.appTitle;
+            document.getElementById('lbl-notice-badge').innerText = d.noticeLabel;
+            document.getElementById('live-search').placeholder = d.searchPlaceholder;
+            document.getElementById('lbl-ads').innerText = d.adsBtn;
+            document.getElementById('lbl-mp').innerText = d.marketplaceBtn;
+            document.getElementById('lbl-emg-call').innerText = d.emergencyBtn;
+            document.getElementById('lbl-categories').innerText = d.categoriesHeader;
+            document.getElementById('category-count').innerText = d.allCount;
+            document.getElementById('sidebar-admin-btn-text').innerText = d.adminBtn;
+            document.getElementById('lbl-emergency-title').innerHTML = `<i class="fa-solid fa-phone-volume text-rose-500"></i><span>${d.emgTitle}</span>`;
+            document.getElementById('lbl-emergency-desc').innerText = d.emgDesc;
+            document.getElementById('lbl-search-title').innerHTML = `<i class="fa-solid fa-search text-cyan-600"></i><span>${d.searchTitle}</span>`;
+            document.getElementById('tab-search-input').placeholder = d.searchPlaceholder;
+            document.getElementById('lbl-search-prompt').innerText = d.searchPrompt;
+            document.getElementById('lbl-area-title').innerHTML = `<i class="fa-solid fa-landmark text-amber-500"></i><span>${d.areaTitle}</span>`;
+            document.getElementById('lbl-area-h1').innerText = d.areaH1;
+            document.getElementById('lbl-area-p1').innerText = d.areaP1;
+            document.getElementById('lbl-area-h2').innerText = d.areaH2;
+            document.getElementById('lbl-area-p2').innerText = d.areaP2;
+            document.getElementById('profile-app-title').innerText = d.profileAppTitle;
+            document.getElementById('profile-version').innerText = d.profileVersion;
+            document.getElementById('profile-dev-label').innerText = d.creatorLabel;
+            document.getElementById('profile-dev-bio').innerText = d.bioText;
+            document.getElementById('footer-copyright').innerText = d.footerCopyright;
+
+            document.getElementById('lbl-home').innerText = d.navHome;
+            document.getElementById('lbl-emergency').innerText = d.navEmergency;
+            document.getElementById('lbl-search').innerText = d.navSearch;
+            document.getElementById('lbl-area').innerText = d.navArea;
+            document.getElementById('lbl-profile').innerText = d.navProfile;
+        }
+
+        // --- SEARCH FUNCTIONS ---
+        function handleSearch(keyword) {
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (keyword.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+                performGlobalSearch(keyword);
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('live-search').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+        }
+
+        function handleTabSearch(keyword) {
+            const container = document.getElementById('tab-search-results');
+            if (!container) return;
+            if (keyword.trim().length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">অনুসন্ধান করতে উপরে লিখুন</p>`;
+                return;
+            }
+            container.innerHTML = '';
+            let results = [];
+            Object.keys(serviceEntries).forEach(catId => {
+                const entries = serviceEntries[catId] || [];
+                entries.forEach(e => {
+                    const str = JSON.stringify(e).toLowerCase();
+                    if (str.includes(keyword.toLowerCase())) {
+                        results.push({ catId, ...e });
+                    }
+                });
+            });
+
+            if (results.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">কোনো ফলাফল পাওয়া যায়নি</p>`;
+                return;
+            }
+
+            results.forEach(res => {
+                const catObj = categories.find(c => c.id === res.catId);
+                const titleText = res.title || res.name || 'তথ্য';
+                const subText = res.specialty || res.address || res.phone || '';
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm flex justify-between items-center";
+                card.innerHTML = `
+                    <div>
+                        <span class="text-[10px] font-bold bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 px-2 py-0.5 rounded-md">${catObj ? catObj.title : res.catId}</span>
+                        <h4 class="font-bold text-sm text-slate-800 dark:text-white mt-1">${titleText}</h4>
+                        <p class="text-xs text-slate-500">${subText}</p>
+                    </div>
+                    ${res.phone ? `<a href="tel:${res.phone}" class="bg-cyan-600 text-white text-xs font-bold px-3 py-2 rounded-xl shadow"><i class="fa-solid fa-phone"></i></a>` : ''}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- MODALS (Ads, Marketplace, Category Details) ---
+        function openAdsModal() {
+            renderAds();
+            document.getElementById('ads-modal').classList.remove('hidden');
+        }
+        function closeAdsModal() {
+            document.getElementById('ads-modal').classList.add('hidden');
+        }
+
+        function openMarketplaceModal() {
+            renderMarketplace();
+            document.getElementById('marketplace-modal').classList.remove('hidden');
+        }
+        function closeMarketplaceModal() {
+            document.getElementById('marketplace-modal').classList.add('hidden');
+        }
+
+        function openCategoryModal(cat) {
+            currentActiveCategory = cat;
+            const displayTitle = currentLang === 'en' ? (cat.titleEn || cat.title) : cat.title;
+            document.getElementById('modal-cat-title').innerText = displayTitle;
+            document.getElementById('modal-cat-icon').innerHTML = `<i class="fa-solid ${cat.icon}"></i>`;
+            
+            renderModalEntries();
+            document.getElementById('category-modal').classList.remove('hidden');
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('category-modal').classList.add('hidden');
+            currentActiveCategory = null;
+        }
+
+        function renderModalEntries() {
+            const container = document.getElementById('modal-entries-container');
+            if (!container) return;
+            container.innerHTML = '';
+            const entries = serviceEntries[currentActiveCategory.id] || [];
+            if (entries.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">এই ক্যাটাগরিতে এখনো কোনো তথ্য যোগ করা হয়নি।</p>`;
+                return;
+            }
+
+            entries.forEach(e => {
+                const titleText = e.title || e.name || 'সেবা';
+                const subText = e.specialty || e.type || e.address || e.serviceArea || '';
+                const phoneText = e.phone || e.emergencyPhone || e.emergencyContact || '';
+                const addrText = e.address || e.chamber || '';
+
+                const card = document.createElement('div');
+                card.className = "bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-4 space-y-2";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800 dark:text-white">${titleText}</h4>
+                            ${subText ? `<p class="text-xs text-cyan-600 dark:text-cyan-400 font-semibold">${subText}</p>` : ''}
+                        </div>
+                        ${e.fee ? `<span class="text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 px-2.5 py-1 rounded-lg">ভিজিট: ${e.fee}</span>` : ''}
+                        ${e.price ? `<span class="text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 px-2.5 py-1 rounded-lg">${e.price}</span>` : ''}
+                    </div>
+                    ${e.image ? `<img src="${e.image}" class="w-full h-32 object-cover rounded-xl mt-2" alt="Image">` : ''}
+                    <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1 pt-1">
+                        ${e.qualification ? `<p><span class="font-semibold">যোগ্যতা:</span> ${e.qualification}</p>` : ''}
+                        ${e.chamber ? `<p><span class="font-semibold">চেম্বার:</span> ${e.chamber}</p>` : ''}
+                        ${e.departments ? `<p><span class="font-semibold">বিভাগসমূহ:</span> ${e.departments}</p>` : ''}
+                        ${e.facilities ? `<p><span class="font-semibold">সুবিধা:</span> ${e.facilities}</p>` : ''}
+                        ${e.testList ? `<p><span class="font-semibold">পরীক্ষাসমূহ:</span> ${e.testList}</p>` : ''}
+                        ${e.timing ? `<p><span class="font-semibold">সময়সূচি:</span> ${e.timing}</p>` : ''}
+                        ${e.serialNote ? `<p><span class="font-semibold">সিরিয়াল:</span> ${e.serialNote}</p>` : ''}
+                        ${e.route ? `<p><span class="font-semibold">রুট:</span> ${e.route}</p>` : ''}
+                        ${e.departureTime ? `<p><span class="font-semibold">সময়:</span> ${e.departureTime}</p>` : ''}
+                    </div>
+                    ${addrText ? `<p class="text-xs text-slate-500 mb-2"><i class="fa-solid fa-location-dot"></i> ${addrText}</p>` : ''}
+                    <div class="flex justify-between items-center pt-2 border-t border-slate-100 dark:border-slate-700">
+                        ${phoneText ? `<span class="text-sm font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-phone text-cyan-600"></i> ${phoneText}</span>` : '<span></span>'}
+                        ${phoneText ? `<a href="tel:${phoneText}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">${currentLang === 'bn' ? 'কল করুন' : 'Call'}</a>` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- FIREBASE ADMIN AUTH & PANEL ---
         function handleAdminPanelClick() {
             if (isAdminLoggedIn) {
                 switchTab('admin');
@@ -891,6 +1299,7 @@
             if (isAdminLoggedIn) {
                 handleAdminPanelClick();
             } else {
+                document.getElementById('admin-email-input').value = 'admin@ishwardi.com';
                 document.getElementById('admin-password-input').value = '';
                 document.getElementById('admin-login-modal').classList.remove('hidden');
             }
@@ -900,14 +1309,18 @@
             document.getElementById('admin-login-modal').classList.add('hidden');
         }
 
-        function verifyAdminLogin() {
+        async function verifyFirebaseAdminLogin() {
+            const email = document.getElementById('admin-email-input').value.trim();
             const pass = document.getElementById('admin-password-input').value.trim();
-            if (pass === '256%ABir@') {
+            if (!email || !pass) {
+                alert('ইমেইল ও পাসওয়ার্ড দিন।');
+                return;
+            }
+            try {
+                await auth.signInWithEmailAndPassword(email, pass);
                 isAdminLoggedIn = true;
-                localStorage.setItem('isAdminLoggedIn', 'true');
                 closeAdminLoginModal();
                 updateAdminUIState();
-                
                 switchTab('admin');
                 renderBannerAdminList();
                 renderDeveloperAdminInputs();
@@ -915,18 +1328,43 @@
                 renderAdminAds();
                 renderAdminMarketplace();
                 populateAdminCategorySelect();
-                alert('সফলভাবে অ্যাডমিন প্যানেলে প্রবেশ করা হয়েছে!');
-            } else {
-                alert('ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।');
+                alert('সফলভাবে ফায়ারবেস অ্যাডমিন প্যানেলে প্রবেশ করা হয়েছে!');
+            } catch (err) {
+                console.log('Login error, trying to create account or fallback:', err);
+                try {
+                    await auth.createUserWithEmailAndPassword(email, pass);
+                    isAdminLoggedIn = true;
+                    closeAdminLoginModal();
+                    updateAdminUIState();
+                    switchTab('admin');
+                    alert('নতুন ফায়ারবেস অ্যাডমিন অ্যাকাউন্ট তৈরি ও লগইন সফল!');
+                } catch (err2) {
+                    alert('লগইন ব্যর্থ হয়েছে: ' + err2.message);
+                }
             }
         }
 
         function logoutAdmin() {
-            isAdminLoggedIn = false;
-            localStorage.setItem('isAdminLoggedIn', 'false');
-            updateAdminUIState();
-            switchTab('home');
-            alert('অ্যাডমিন প্যানেল থেকে সফলভাবে লগআউট করা হয়েছে।');
+            auth.signOut().then(() => {
+                isAdminLoggedIn = false;
+                updateAdminUIState();
+                switchTab('home');
+                alert('অ্যাডমিন প্যানেল থেকে সফলভাবে লগআউট করা হয়েছে।');
+            });
+        }
+
+        function updateAdminUIState() {
+            const badge = document.getElementById('admin-badge');
+            const profileBtnText = document.getElementById('profile-admin-btn-text');
+            if (isAdminLoggedIn) {
+                if (badge) badge.classList.remove('hidden');
+                if (badge) badge.classList.add('flex');
+                if (profileBtnText) profileBtnText.innerText = 'অ্যাডমিন ড্যাশবোর্ড';
+            } else {
+                if (badge) badge.classList.add('hidden');
+                if (badge) badge.classList.remove('flex');
+                if (profileBtnText) profileBtnText.innerText = 'অ্যাডমিন';
+            }
         }
 
         // --- DEVELOPER INFO MANAGEMENT ---
@@ -950,122 +1388,80 @@
             if (photoIn) photoIn.value = developerInfo.photo;
         }
 
-        function handleDevFile(event) {
+        async function handleDevFile(event) {
             const file = event.target.files[0];
             if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('dev-photo').value = e.target.result;
-                };
-                reader.readAsDataURL(file);
+                const url = await uploadFileToFirebaseStorage(file, 'developer');
+                document.getElementById('dev-photo').value = url;
             }
         }
 
-        function saveDeveloperInfo() {
-            const name = document.getElementById('dev-name').value.trim();
-            const subtitle = document.getElementById('dev-sub').value.trim();
-            const photo = document.getElementById('dev-photo').value.trim();
+        async function saveDeveloperInfo() {
+            if (!isAdminLoggedIn) return;
+            developerInfo.name = document.getElementById('dev-name').value.trim();
+            developerInfo.subtitle = document.getElementById('dev-sub').value.trim();
+            developerInfo.photo = document.getElementById('dev-photo').value.trim();
 
-            if (!name || !subtitle) {
-                alert('ডেভেলপারের নাম এবং সাবটাইটেল আবশ্যক।');
-                return;
-            }
-
-            developerInfo = { name, subtitle, photo, bio: developerInfo.bio };
-            localStorage.setItem('site_developer', JSON.stringify(developerInfo));
+            await db.collection('portal_config').doc('developer').set(developerInfo);
             renderProfileDeveloper();
-            alert('ডেভেলপার তথ্য সফলভাবে সংরক্ষণ করা হয়েছে!');
+            alert('ডেভেলপার তথ্য ফায়ারবেসে সফলভাবে সংরক্ষণ করা হয়েছে!');
         }
 
-        // --- NOTICES TICKER ---
-        function renderNoticesTicker() {
-            const container = document.getElementById('notice-ticker-content');
-            if (!container) return;
-            const text = notices.map(n => n.text).join('   ***   ');
-            container.innerText = text;
-        }
-
+        // --- NOTICES MANAGEMENT ---
         function renderAdminNotices() {
             const container = document.getElementById('admin-notice-list');
             if (!container) return;
             container.innerHTML = '';
-            notices.forEach((n) => {
+            notices.forEach((n, idx) => {
                 const div = document.createElement('div');
-                div.className = "bg-slate-50 dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs";
+                div.className = "bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs";
                 div.innerHTML = `
-                    <span class="font-medium text-slate-700 dark:text-slate-200 flex-1 mr-2">${n.text}</span>
-                    <button onclick="deleteNotice('${n.id}')" class="bg-rose-500 hover:bg-rose-600 text-white px-2.5 py-1 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+                    <span class="font-medium text-slate-700 dark:text-slate-200">${n.text}</span>
+                    <button onclick="deleteNotice('${n.id}')" class="bg-rose-500 text-white px-2 py-1 rounded-lg"><i class="fa-solid fa-trash"></i></button>
                 `;
                 container.appendChild(div);
             });
         }
 
-        function addNotice() {
+        async function addNotice() {
+            if (!isAdminLoggedIn) return;
             const input = document.getElementById('new-notice-input');
-            const text = input.value.trim();
-            if (!text) return;
-            notices.push({ id: 'n_' + Date.now(), text });
-            localStorage.setItem('site_notices', JSON.stringify(notices));
+            const val = input.value.trim();
+            if (!val) return;
+            const newObj = { id: 'n_' + Date.now(), text: val };
+            notices.push(newObj);
+            await db.collection('portal_config').doc('notices').set({ items: notices });
             input.value = '';
             renderAdminNotices();
             renderNoticesTicker();
-            alert('নোটিশ সফলভাবে যোগ করা হয়েছে!');
+            alert('নোটিশ যোগ করা হয়েছে!');
         }
 
-        function deleteNotice(id) {
+        async function deleteNotice(id) {
+            if (!isAdminLoggedIn) return;
             notices = notices.filter(n => n.id !== id);
-            localStorage.setItem('site_notices', JSON.stringify(notices));
+            await db.collection('portal_config').doc('notices').set({ items: notices });
             renderAdminNotices();
             renderNoticesTicker();
-            alert('নোটিশ মুছে ফেলা হয়েছে।');
         }
 
-        // --- ADVERTISEMENTS MODAL & ADMIN ---
-        function openAdsModal() {
-            const container = document.getElementById('ads-container');
-            if (!container) return;
-            container.innerHTML = '';
-
-            if (ads.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">বর্তমানে কোনো বিজ্ঞাপন নেই</p>`;
-            } else {
-                ads.forEach(ad => {
-                    const card = document.createElement('div');
-                    card.className = "bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm";
-                    card.innerHTML = `
-                        ${ad.image ? `<img src="${ad.image}" class="w-full h-36 object-cover">` : ''}
-                        <div class="p-3.5 space-y-2">
-                            <h4 class="font-bold text-base text-slate-800 dark:text-white">${ad.title}</h4>
-                            <p class="text-xs text-slate-600 dark:text-slate-300">${ad.description}</p>
-                            <div class="flex justify-between items-center pt-2 border-t border-slate-200/60 dark:border-slate-700">
-                                <span class="text-xs font-bold text-cyan-600"><i class="fa-solid fa-phone"></i> ${ad.phone}</span>
-                                <a href="tel:${ad.phone}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">কল করুন</a>
-                            </div>
-                        </div>
-                    `;
-                    container.appendChild(card);
-                });
-            }
-            document.getElementById('ads-modal').classList.remove('hidden');
-        }
-
-        function closeAdsModal() {
-            document.getElementById('ads-modal').classList.add('hidden');
-        }
-
+        // --- ADS MANAGEMENT ---
         function renderAdminAds() {
             const container = document.getElementById('admin-ads-list');
             if (!container) return;
             container.innerHTML = '';
             ads.forEach(ad => {
                 const div = document.createElement('div');
-                div.className = "bg-slate-50 dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs";
+                div.className = "bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs";
                 div.innerHTML = `
-                    <div>
-                        <p class="font-bold text-slate-800 dark:text-white">${ad.title}</p>
-                        <p class="text-[11px] text-slate-500">${ad.description} | ${ad.phone}</p>
+                    <div class="flex items-center space-x-2">
+                        ${ad.image ? `<img src="${ad.image}" class="w-10 h-10 object-cover rounded-lg">` : ''}
+                        <div>
+                            <p class="font-bold">${ad.title}</p>
+                            <p class="text-slate-400">${ad.phone}</p>
+                        </div>
                     </div>
-                    <div class="flex space-x-1.5">
+                    <div class="flex space-x-1">
                         <button onclick="editAd('${ad.id}')" class="bg-amber-500 text-white px-2 py-1 rounded-lg"><i class="fa-solid fa-pen"></i></button>
                         <button onclick="deleteAd('${ad.id}')" class="bg-rose-500 text-white px-2 py-1 rounded-lg"><i class="fa-solid fa-trash"></i></button>
                     </div>
@@ -1075,6 +1471,7 @@
         }
 
         function openAddAdModal() {
+            if (!isAdminLoggedIn) return;
             currentEditAdId = null;
             document.getElementById('ad-modal-title').innerText = 'নতুন বিজ্ঞাপন যোগ করুন';
             document.getElementById('ad-title').value = '';
@@ -1083,20 +1480,34 @@
             document.getElementById('ad-img').value = '';
             document.getElementById('admin-ad-modal').classList.remove('hidden');
         }
-
         function closeAddAdModal() {
             document.getElementById('admin-ad-modal').classList.add('hidden');
         }
 
-        function handleAdFile(event) {
+        async function handleAdFile(event) {
             const file = event.target.files[0];
             if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('ad-img').value = e.target.result;
-                };
-                reader.readAsDataURL(file);
+                const url = await uploadFileToFirebaseStorage(file, 'ads');
+                document.getElementById('ad-img').value = url;
             }
+        }
+
+        async function saveAd() {
+            if (!isAdminLoggedIn) return;
+            const title = document.getElementById('ad-title').value.trim();
+            const desc = document.getElementById('ad-desc').value.trim();
+            const phone = document.getElementById('ad-phone').value.trim();
+            const img = document.getElementById('ad-img').value.trim();
+            if (!title || !phone) {
+                alert('শিরোনাম ও মোবাইল নম্বর দিন।');
+                return;
+            }
+
+            const id = currentEditAdId || ('ad_' + Date.now());
+            const adData = { id, title, description: desc, phone, image: img };
+            await db.collection('portal_ads').doc(id).set(adData);
+            closeAddAdModal();
+            alert('বিজ্ঞাপন ফায়ারবেসে সফলভাবে সংরক্ষণ করা হয়েছে!');
         }
 
         function editAd(id) {
@@ -1111,92 +1522,33 @@
             document.getElementById('admin-ad-modal').classList.remove('hidden');
         }
 
-        function saveAd() {
-            const title = document.getElementById('ad-title').value.trim();
-            const description = document.getElementById('ad-desc').value.trim();
-            const phone = document.getElementById('ad-phone').value.trim();
-            const image = document.getElementById('ad-img').value.trim();
-
-            if (!title || !phone) {
-                alert('শিরোনাম ও মোবাইল নম্বর আবশ্যক।');
-                return;
-            }
-
-            if (currentEditAdId) {
-                const idx = ads.findIndex(a => a.id === currentEditAdId);
-                if (idx !== -1) {
-                    ads[idx] = { id: currentEditAdId, title, description, image, phone };
-                }
-            } else {
-                ads.push({ id: 'ad_' + Date.now(), title, description, image, phone });
-            }
-
-            localStorage.setItem('site_ads', JSON.stringify(ads));
-            closeAddAdModal();
-            renderAdminAds();
-            alert('বিজ্ঞাপন সফলভাবে সংরক্ষণ করা হয়েছে!');
-        }
-
-        function deleteAd(id) {
-            if (confirm('বিজ্ঞাপনটি মুছে ফেলতে চান?')) {
-                ads = ads.filter(a => a.id !== id);
-                localStorage.setItem('site_ads', JSON.stringify(ads));
-                renderAdminAds();
-                alert('বিজ্ঞাপন মুছে ফেলা হয়েছে।');
+        async function deleteAd(id) {
+            if (!isAdminLoggedIn) return;
+            if (confirm('নিশ্চিত ডিলিট করতে চান?')) {
+                await db.collection('portal_ads').doc(id).delete();
+                alert('মুছে ফেলা হয়েছে।');
             }
         }
 
-        // --- MARKETPLACE MODAL & ADMIN ---
-        function openMarketplaceModal() {
-            const container = document.getElementById('marketplace-container');
-            if (!container) return;
-            container.innerHTML = '';
-
-            if (marketplace.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">মার্কেটপ্লেসে বর্তমানে কোনো পণ্য নেই</p>`;
-            } else {
-                marketplace.forEach(item => {
-                    const card = document.createElement('div');
-                    card.className = "bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-sm";
-                    card.innerHTML = `
-                        ${item.image ? `<img src="${item.image}" class="w-full h-40 object-cover">` : ''}
-                        <div class="p-3.5 space-y-2">
-                            <div class="flex justify-between items-start">
-                                <h4 class="font-bold text-base text-slate-800 dark:text-white">${item.title}</h4>
-                                <span class="bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-lg">${item.price}</span>
-                            </div>
-                            <p class="text-xs text-slate-600 dark:text-slate-300">${item.description}</p>
-                            <div class="flex justify-between items-center pt-2 border-t border-slate-200/60 dark:border-slate-700">
-                                <span class="text-xs font-bold text-emerald-600"><i class="fa-solid fa-phone"></i> ${item.phone}</span>
-                                <a href="tel:${item.phone}" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">কল করুন</a>
-                            </div>
-                        </div>
-                    `;
-                    container.appendChild(card);
-                });
-            }
-            document.getElementById('marketplace-modal').classList.remove('hidden');
-        }
-
-        function closeMarketplaceModal() {
-            document.getElementById('marketplace-modal').classList.add('hidden');
-        }
-
+        // --- MARKETPLACE MANAGEMENT ---
         function renderAdminMarketplace() {
             const container = document.getElementById('admin-marketplace-list');
             if (!container) return;
             container.innerHTML = '';
             marketplace.forEach(item => {
                 const div = document.createElement('div');
-                div.className = "bg-slate-50 dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs";
+                div.className = "bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs";
                 div.innerHTML = `
-                    <div>
-                        <p class="font-bold text-slate-800 dark:text-white">${item.title} <span class="text-emerald-600 font-semibold">(${item.price})</span></p>
-                        <p class="text-[11px] text-slate-500">${item.description} | ${item.phone}</p>
+                    <div class="flex items-center space-x-2">
+                        ${item.image ? `<img src="${item.image}" class="w-10 h-10 object-cover rounded-lg">` : ''}
+                        <div>
+                            <p class="font-bold">${item.title} (${item.price})</p>
+                            <p class="text-slate-400">${item.phone}</p>
+                        </div>
                     </div>
-                    <div class="flex space-x-1.5">
-                        <button onclick="editMarketplace('${item.id}')" class="bg-amber-500 text-white px-2 py-1 rounded-lg"><i class="fa-solid fa-pen"></i></button>
-                        <button onclick="deleteMarketplace('${item.id}')" class="bg-rose-500 text-white px-2 py-1 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+                    <div class="flex space-x-1">
+                        <button onclick="editMarketplaceItem('${item.id}')" class="bg-amber-500 text-white px-2 py-1 rounded-lg"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteMarketplaceItem('${item.id}')" class="bg-rose-500 text-white px-2 py-1 rounded-lg"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 `;
                 container.appendChild(div);
@@ -1204,8 +1556,9 @@
         }
 
         function openAddMarketplaceModal() {
+            if (!isAdminLoggedIn) return;
             currentEditMpId = null;
-            document.getElementById('mp-modal-title').innerText = 'মার্কেটপ্লেসে নতুন পণ্য যোগ করুন';
+            document.getElementById('mp-modal-title').innerText = 'মার্কেটপ্লেসে পণ্য যোগ করুন';
             document.getElementById('mp-title').value = '';
             document.getElementById('mp-price').value = '';
             document.getElementById('mp-desc').value = '';
@@ -1213,27 +1566,42 @@
             document.getElementById('mp-img').value = '';
             document.getElementById('admin-marketplace-modal').classList.remove('hidden');
         }
-
         function closeAddMarketplaceModal() {
             document.getElementById('admin-marketplace-modal').classList.add('hidden');
         }
 
-        function handleMarketplaceFile(event) {
+        async function handleMarketplaceFile(event) {
             const file = event.target.files[0];
             if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('mp-img').value = e.target.result;
-                };
-                reader.readAsDataURL(file);
+                const url = await uploadFileToFirebaseStorage(file, 'marketplace');
+                document.getElementById('mp-img').value = url;
             }
         }
 
-        function editMarketplace(id) {
-            const item = marketplace.find(i => i.id === id);
+        async function saveMarketplaceItem() {
+            if (!isAdminLoggedIn) return;
+            const title = document.getElementById('mp-title').value.trim();
+            const price = document.getElementById('mp-price').value.trim();
+            const desc = document.getElementById('mp-desc').value.trim();
+            const phone = document.getElementById('mp-phone').value.trim();
+            const img = document.getElementById('mp-img').value.trim();
+            if (!title || !price || !phone) {
+                alert('পণ্যের নাম, মূল্য ও মোবাইল নম্বর দিন।');
+                return;
+            }
+
+            const id = currentEditMpId || ('mp_' + Date.now());
+            const itemData = { id, title, price, description: desc, phone, image: img };
+            await db.collection('portal_marketplace').doc(id).set(itemData);
+            closeAddMarketplaceModal();
+            alert('পণ্য ফায়ারবেসে সফলভাবে সংরক্ষণ করা হয়েছে!');
+        }
+
+        function editMarketplaceItem(id) {
+            const item = marketplace.find(m => m.id === id);
             if (!item) return;
             currentEditMpId = id;
-            document.getElementById('mp-modal-title').innerText = 'পণ্যের তথ্য সংশোধন করুন';
+            document.getElementById('mp-modal-title').innerText = 'পণ্য সংশোধন করুন';
             document.getElementById('mp-title').value = item.title;
             document.getElementById('mp-price').value = item.price;
             document.getElementById('mp-desc').value = item.description;
@@ -1242,358 +1610,15 @@
             document.getElementById('admin-marketplace-modal').classList.remove('hidden');
         }
 
-        function saveMarketplaceItem() {
-            const title = document.getElementById('mp-title').value.trim();
-            const price = document.getElementById('mp-price').value.trim();
-            const description = document.getElementById('mp-desc').value.trim();
-            const phone = document.getElementById('mp-phone').value.trim();
-            const image = document.getElementById('mp-img').value.trim();
-
-            if (!title || !price || !phone) {
-                alert('পণ্যের নাম, মূল্য ও মোবাইল নম্বর আবশ্যক।');
-                return;
-            }
-
-            if (currentEditMpId) {
-                const idx = marketplace.findIndex(i => i.id === currentEditMpId);
-                if (idx !== -1) {
-                    marketplace[idx] = { id: currentEditMpId, title, price, description, image, phone };
-                }
-            } else {
-                marketplace.push({ id: 'mp_' + Date.now(), title, price, description, image, phone });
-            }
-
-            localStorage.setItem('site_marketplace', JSON.stringify(marketplace));
-            closeAddMarketplaceModal();
-            renderAdminMarketplace();
-            alert('পণ্য সফলভাবে সংরক্ষণ করা হয়েছে!');
-        }
-
-        function deleteMarketplace(id) {
-            if (confirm('পণ্যটি মুছে ফেলতে চান?')) {
-                marketplace = marketplace.filter(i => i.id !== id);
-                localStorage.setItem('site_marketplace', JSON.stringify(marketplace));
-                renderAdminMarketplace();
-                alert('পণ্য মুছে ফেলা হয়েছে।');
+        async function deleteMarketplaceItem(id) {
+            if (!isAdminLoggedIn) return;
+            if (confirm('নিশ্চিত ডিলিট করতে চান?')) {
+                await db.collection('portal_marketplace').doc(id).delete();
+                alert('মুছে ফেলা হয়েছে।');
             }
         }
 
-        // --- RENDER CATEGORIES WITH LANGUAGE SUPPORT ---
-        function renderCategories(list) {
-            const grid = document.getElementById('category-grid');
-            if (!grid) return;
-            grid.innerHTML = '';
-            list.forEach(cat => {
-                const displayTitle = currentLang === 'en' ? (cat.titleEn || cat.title) : cat.title;
-                const card = document.createElement('div');
-                card.onclick = () => openCategoryModal(cat);
-                card.className = "bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 rounded-2xl p-3 flex flex-col items-center justify-center text-center aspect-[0.9] shadow-sm hover:border-cyan-500 cursor-pointer transition transform active:scale-95";
-                card.innerHTML = `
-                    <div class="w-12 h-12 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl mb-2 shadow-inner">
-                        <i class="fa-solid ${cat.icon}"></i>
-                    </div>
-                    <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">${displayTitle}</span>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        // --- SEARCH ---
-        function handleSearch(query) {
-            const q = query.toLowerCase().trim();
-            const clearBtn = document.getElementById('clear-search-btn');
-            if (clearBtn) {
-                if (q.length > 0) clearBtn.classList.remove('hidden');
-                else clearBtn.classList.add('hidden');
-            }
-
-            const filtered = categories.filter(c => c.title.toLowerCase().includes(q) || (c.titleEn && c.titleEn.toLowerCase().includes(q)));
-            renderCategories(filtered);
-        }
-
-        function clearSearch() {
-            const searchInput = document.getElementById('live-search');
-            if (searchInput) searchInput.value = '';
-            const clearBtn = document.getElementById('clear-search-btn');
-            if (clearBtn) clearBtn.classList.add('hidden');
-            renderCategories(categories);
-        }
-
-        function handleTabSearch(query) {
-            const q = query.toLowerCase().trim();
-            const container = document.getElementById('tab-search-results');
-            if (!container) return;
-
-            if (q.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">${currentLang === 'bn' ? 'অনুসন্ধান করতে উপরে লিখুন' : 'Type above to search'}</p>`;
-                return;
-            }
-
-            let results = [];
-            for (let catId in serviceEntries) {
-                serviceEntries[catId].forEach(entry => {
-                    let searchable = (entry.title || entry.name || '') + ' ' + (entry.subtitle || entry.specialty || '') + ' ' + (entry.address || '') + ' ' + (entry.phone || '');
-                    if (searchable.toLowerCase().includes(q)) {
-                        results.push(entry);
-                    }
-                });
-            }
-
-            if (results.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">${currentLang === 'bn' ? 'কোনো ফলাফল পাওয়া যায়নি' : 'No results found'}</p>`;
-                return;
-            }
-
-            container.innerHTML = '';
-            results.forEach(entry => {
-                const titleText = entry.title || entry.name || 'তথ্য';
-                const subText = entry.subtitle || entry.specialty || entry.category || '';
-                const addrText = entry.address || '';
-                const phoneText = entry.phone || '';
-
-                const card = document.createElement('div');
-                card.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm";
-                card.innerHTML = `
-                    <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-bold text-base text-slate-800 dark:text-white">${titleText}</h4>
-                        <span class="text-xs text-cyan-600 font-semibold">${subText}</span>
-                    </div>
-                    ${addrText ? `<p class="text-xs text-slate-500 mb-2"><i class="fa-solid fa-location-dot"></i> ${addrText}</p>` : ''}
-                    <div class="flex justify-between items-center pt-2 border-t border-slate-100 dark:border-slate-700">
-                        ${phoneText ? `<span class="text-sm font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-phone text-cyan-600"></i> ${phoneText}</span>` : '<span></span>'}
-                        ${phoneText ? `<a href="tel:${phoneText}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">${currentLang === 'bn' ? 'কল করুন' : 'Call'}</a>` : ''}
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        // --- HERO CAROUSEL (Rotating every 5s with cover, blur & 75-80% light/gray gradient overlay) ---
-        function renderBanners() {
-            const container = document.getElementById('carousel-container');
-            const dots = document.getElementById('carousel-dots');
-            if (!container || !dots) return;
-            container.innerHTML = '';
-            dots.innerHTML = '';
-
-            banners.forEach((b, idx) => {
-                const displayTitle = currentLang === 'en' ? (b.titleEn || b.title) : b.title;
-                const displaySub = currentLang === 'en' ? (b.subtitleEn || b.subtitle) : b.subtitle;
-                const slide = document.createElement('div');
-                slide.className = `absolute inset-0 transition-opacity duration-700 ease-in-out ${idx === currentBannerIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'}`;
-                slide.style.backgroundImage = `url('${b.img}')`;
-                slide.style.backgroundSize = 'cover';
-                slide.style.backgroundPosition = 'center';
-                slide.innerHTML = `
-                    <div class="absolute inset-0 bg-white/75 dark:bg-slate-900/75 backdrop-blur-[2px]"></div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-white/95 via-white/60 to-transparent dark:from-slate-900/95 dark:via-slate-900/60 dark:to-transparent flex flex-col justify-end p-4 z-10">
-                        <h3 class="text-slate-900 dark:text-white font-bold text-base drop-shadow-sm">${displayTitle}</h3>
-                        <p class="text-slate-700 dark:text-slate-200 text-xs font-medium drop-shadow-sm">${displaySub}</p>
-                    </div>
-                `;
-                container.appendChild(slide);
-
-                const dot = document.createElement('div');
-                dot.className = `w-2 h-2 rounded-full cursor-pointer transition ${idx === currentBannerIndex ? 'bg-cyan-600 w-5' : 'bg-slate-300 dark:bg-slate-600'}`;
-                dot.onclick = () => { currentBannerIndex = idx; renderBanners(); };
-                dots.appendChild(dot);
-            });
-        }
-
-        function setupCarouselAutoSlide() {
-            setInterval(() => {
-                currentBannerIndex = (currentBannerIndex + 1) % banners.length;
-                renderBanners();
-            }, 5000);
-        }
-
-        // --- CATEGORY MODAL (Public View) ---
-        function openCategoryModal(cat) {
-            currentActiveCategory = cat;
-            const displayTitle = currentLang === 'en' ? (cat.titleEn || cat.title) : cat.title;
-            document.getElementById('modal-cat-title').innerText = displayTitle;
-            document.getElementById('modal-cat-icon').innerHTML = `<i class="fa-solid ${cat.icon}"></i>`;
-            
-            renderModalEntries();
-            document.getElementById('category-modal').classList.remove('hidden');
-        }
-
-        function closeCategoryModal() {
-            document.getElementById('category-modal').classList.add('hidden');
-            currentActiveCategory = null;
-        }
-
-        function renderModalEntries() {
-            const container = document.getElementById('modal-entries-container');
-            if (!container) return;
-            container.innerHTML = '';
-            const entries = serviceEntries[currentActiveCategory.id] || [];
-
-            if (entries.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-10">
-                        <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-2"></i>
-                        <p class="text-sm text-slate-500">${currentLang === 'bn' ? 'এই ক্যাটাগরিতে কোনো তথ্য নেই' : 'No entries in this category'}</p>
-                    </div>
-                `;
-                return;
-            }
-
-            entries.forEach(entry => {
-                const card = document.createElement('div');
-                card.className = "bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/60 rounded-2xl p-4 shadow-sm space-y-2";
-                
-                let html = '';
-                if (entry.image) {
-                    html += `<img src="${entry.image}" class="w-full h-36 object-cover rounded-xl mb-2">`;
-                }
-                html += `<div class="flex justify-between items-start">`;
-                html += `<div><h4 class="font-bold text-base text-slate-800 dark:text-white">${entry.title || entry.name || 'তথ্য'}</h4>`;
-                if (entry.specialty || entry.subtitle || entry.type) {
-                    html += `<p class="text-xs text-cyan-600 dark:text-cyan-400 font-medium">${entry.specialty || entry.subtitle || entry.type}</p>`;
-                }
-                html += `</div>`;
-                if (entry.fee || entry.price || entry.rent) {
-                    html += `<span class="bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 text-xs font-bold px-2.5 py-1 rounded-lg">${entry.fee || entry.price || entry.rent}</span>`;
-                }
-                html += `</div>`;
-
-                for (let key in entry) {
-                    if (['id', 'title', 'name', 'specialty', 'subtitle', 'type', 'fee', 'price', 'rent', 'image'].includes(key)) continue;
-                    let val = entry[key];
-                    if (val) {
-                        html += `<p class="text-xs text-slate-600 dark:text-slate-300"><strong>${getLabelForField(key)}:</strong> ${val}</p>`;
-                    }
-                }
-
-                if (entry.phone || entry.emergencyPhone) {
-                    let phone = entry.phone || entry.emergencyPhone;
-                    html += `<div class="flex items-center justify-between pt-2 border-t border-slate-200/60 dark:border-slate-700/60 mt-2">`;
-                    html += `<span class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center space-x-1.5"><i class="fa-solid fa-phone text-cyan-600"></i><span>${phone}</span></span>`;
-                    html += `<a href="tel:${phone}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow transition flex items-center space-x-1"><i class="fa-solid fa-phone"></i><span>কল করুন</span></a>`;
-                    html += `</div>`;
-                }
-
-                card.innerHTML = html;
-                container.appendChild(card);
-            });
-        }
-
-        function getLabelForField(key) {
-            const labels = {
-                qualification: 'শিক্ষাগত যোগ্যতা',
-                chamber: 'চেম্বার',
-                address: 'ঠিকানা',
-                timing: 'সময়সূচি',
-                serialNote: 'সিরিয়াল নিয়ম',
-                emergencyPhone: 'জরুরি নম্বর',
-                departments: 'বিভাগসমূহ',
-                facilities: 'সুযোগ-সুবিধা',
-                testList: 'পরীক্ষার তালিকা',
-                testPrice: 'পরীক্ষার মূল্য',
-                reportTime: 'রিপোর্ট সময়',
-                owner: 'মালিক',
-                is24Hours: '২৪ ঘণ্টা খোলা',
-                homeDelivery: 'হোম ডেলিভারি',
-                bloodGroup: 'রক্তের গ্রুপ',
-                lastDonationDate: 'শেষ রক্তদান',
-                isAvailable: 'রক্তদানে আগ্রহী',
-                vehicleType: 'গাড়ির ধরন',
-                serviceArea: 'এলাকা',
-                fareDetails: 'ভাড়া বিবরণ',
-                officerName: 'কর্তৃপক্ষের নাম',
-                dutyPhone: 'ডিউটি নম্বর',
-                emergencyContact: 'জরুরি যোগাযোগ',
-                counterName: 'কাউন্টার',
-                route: 'রুট',
-                departureTime: 'ছাড়ার সময়',
-                ticketLink: 'টিকিট লিংক',
-                trainNo: 'ট্রেন নম্বর',
-                fromStation: 'প্রস্থান স্টেশন',
-                toStation: 'গন্তব্য স্টেশন',
-                arrivalTime: 'পৌঁছানোর সময়',
-                offDay: 'সাপ্তাহিক বন্ধ',
-                vehicleModel: 'গাড়ির মডেল',
-                location: 'অবস্থান',
-                driverStatus: 'চালক অবস্থা',
-                branchName: 'শাখা',
-                serviceType: 'সার্ভিস ধরন',
-                deliveryTime: 'ডেলিভারি সময়',
-                charge: 'চার্জ',
-                homePickup: 'হোম পিকআপ',
-                description: 'বিবরণ',
-                mapLink: 'ম্যাপ লিংক',
-                entryFee: 'প্রবেশ ফি',
-                institutionType: 'প্রতিষ্ঠান ধরন',
-                headName: 'প্রধানের নাম',
-                eiinCode: 'EIIN কোড',
-                educationLevel: 'শিক্ষার স্তর',
-                admissionInfo: 'ভর্তি তথ্য',
-                website: 'ওয়েবসাইট',
-                subjects: 'বিষয়',
-                classes: 'শ্রেণি',
-                experience: 'অভিজ্ঞতা',
-                medium: 'মাধ্যম',
-                salary: 'বেতন/পারিশ্রমিক',
-                designation: 'পদবি',
-                barCouncilInfo: 'বার কাউন্সিল',
-                specialty: 'বিশেষজ্ঞ ক্ষেত্র',
-                companyName: 'প্রতিষ্ঠান নাম',
-                jobType: 'চাকরি ধরন',
-                workplace: 'কর্মস্থল',
-                deadline: 'শেষ তারিখ',
-                applyLink: 'আবেদন লিংক',
-                productCategory: 'পণ্যের ক্যাটাগরি',
-                condition: 'অবস্থা (নতুন/পুরাতন)',
-                sellerName: 'বিক্রেতা',
-                houseType: 'বাসার ধরন',
-                rooms: 'রুম সংখ্যা',
-                bathrooms: 'বাথরুম সংখ্যা',
-                advance: 'অগ্রিম',
-                utilities: 'ইউটিলিটি সুবিধা',
-                availableDate: 'পাওয়ার তারিখ',
-                placeType: 'প্রতিষ্ঠানের ধরন',
-                menuList: 'খাবারের তালিকা',
-                priceList: 'মূল্যতালিকা',
-                roomFacility: 'আবাসিক সুবিধা'
-            };
-            return labels[key] || key;
-        }
-
-        // --- EMERGENCY TAB LIST ---
-        function renderEmergencyList() {
-            const container = document.getElementById('emergency-list');
-            if (!container) return;
-            container.innerHTML = '';
-            const emergencyTypes = ['police', 'fire', 'ambulance', 'hospital'];
-            
-            let allEmergency = [];
-            emergencyTypes.forEach(type => {
-                if (serviceEntries[type]) {
-                    allEmergency = allEmergency.concat(serviceEntries[type]);
-                }
-            });
-
-            allEmergency.forEach(entry => {
-                let phone = entry.phone || entry.emergencyPhone || '01700000000';
-                const card = document.createElement('div');
-                card.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-sm flex items-center justify-between";
-                card.innerHTML = `
-                    <div>
-                        <h4 class="font-bold text-base text-slate-800 dark:text-white">${entry.title || entry.name}</h4>
-                        <p class="text-xs text-rose-600 dark:text-rose-400 font-medium">${entry.specialty || entry.subtitle || entry.type || 'জরুরি সেবা'}</p>
-                        <p class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-location-dot"></i> ${entry.address || 'ঈশ্বরদী'}</p>
-                    </div>
-                    <a href="tel:${phone}" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-md transition flex items-center space-x-1.5 shrink-0">
-                        <i class="fa-solid fa-phone"></i>
-                        <span>${phone}</span>
-                    </a>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        // --- ADMIN BANNER MANAGEMENT ---
+        // --- BANNERS MANAGEMENT ---
         function renderBannerAdminList() {
             const container = document.getElementById('banner-admin-list');
             if (!container) return;
@@ -1606,7 +1631,7 @@
                     <input type="text" id="banner-title-${idx}" value="${b.title}" placeholder="শিরোনাম" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2">
                     <input type="text" id="banner-sub-${idx}" value="${b.subtitle}" placeholder="উপ-শিরোনাম" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2">
                     <div>
-                        <label class="block text-[11px] text-slate-400 mb-1">ইমেজ URL অথবা ডিভাইস থেকে ছবি আপলোড করুন:</label>
+                        <label class="block text-[11px] text-slate-400 mb-1">ইমেজ URL অথবা ফায়ারবেসে ছবি আপলোড করুন:</label>
                         <input type="text" id="banner-img-${idx}" value="${b.img}" placeholder="ছবির ইমেজ URL" class="w-full text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2 mb-1.5">
                         <input type="file" accept="image/*" onchange="handleBannerFile(event, ${idx})" class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-cyan-50 file:text-cyan-700 hover:file:bg-cyan-100 cursor-pointer">
                     </div>
@@ -1615,26 +1640,24 @@
             });
         }
 
-        function handleBannerFile(event, idx) {
+        async function handleBannerFile(event, idx) {
             const file = event.target.files[0];
             if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById(`banner-img-${idx}`).value = e.target.result;
-                };
-                reader.readAsDataURL(file);
+                const url = await uploadFileToFirebaseStorage(file, 'banners');
+                document.getElementById(`banner-img-${idx}`).value = url;
             }
         }
 
-        function saveBanners() {
+        async function saveBanners() {
+            if (!isAdminLoggedIn) return;
             for (let i = 0; i < banners.length; i++) {
                 banners[i].title = document.getElementById(`banner-title-${i}`).value;
                 banners[i].subtitle = document.getElementById(`banner-sub-${i}`).value;
                 banners[i].img = document.getElementById(`banner-img-${i}`).value;
             }
-            localStorage.setItem('site_banners', JSON.stringify(banners));
+            await db.collection('portal_config').doc('banners').set({ items: banners });
             renderBanners();
-            alert('ব্যানার সফলভাবে আপডেট করা হয়েছে!');
+            alert('ব্যানার ফায়ারবেসে সফলভাবে আপডেট করা হয়েছে!');
         }
 
         // --- CATEGORY MANAGEMENT & DYNAMIC FIELDS CONFIG ---
@@ -1833,7 +1856,7 @@
                 { key: 'specialty', label: 'বিশেষজ্ঞ ক্ষেত্র', type: 'text', placeholder: 'দেওয়ানি ও ফৌজদারি মামলা' },
                 { key: 'address', label: 'চেম্বারের ঠিকানা', type: 'text', placeholder: 'ঈশ্বরদী বার এসোসিয়েশন ভবন' },
                 { key: 'phone', label: 'মোবাইল নম্বর', type: 'text', placeholder: '01811223344' },
-                { key: 'timing', label: 'বসার সময়সূচি', type: 'text', placeholder: 'বিকل ৩টা - সন্ধ্যা ৬টা' }
+                { key: 'timing', label: 'বসার সময়সূচি', type: 'text', placeholder: 'বিকল ৩টা - সন্ধ্যা ৬টা' }
             ],
             job: [
                 { key: 'title', label: 'চাকরির পদের নাম', type: 'text', placeholder: 'অফিস সহকারী কাম কম্পিউটার অপারেটর' },
@@ -1891,7 +1914,7 @@
 
         function openAddEntryModal() {
             if (!isAdminLoggedIn) {
-                alert('অনুমতি নেই!');
+                alert('অনুমতি নেই! ফায়ারবেস অ্যাডমিন হিসেবে লগইন করুন।');
                 return;
             }
             currentEditEntryId = null;
@@ -1951,19 +1974,16 @@
             });
         }
 
-        function handleDynFile(event, key) {
+        async function handleDynFile(event, key) {
             const file = event.target.files[0];
             if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const input = document.getElementById(`dyn-field-${key}`);
-                    if (input) input.value = e.target.result;
-                };
-                reader.readAsDataURL(file);
+                const url = await uploadFileToFirebaseStorage(file, 'entries');
+                const input = document.getElementById(`dyn-field-${key}`);
+                if (input) input.value = url;
             }
         }
 
-        function saveDynamicServiceEntry() {
+        async function saveDynamicServiceEntry() {
             if (!isAdminLoggedIn) return;
             const catId = document.getElementById('admin-category-select').value;
             const fields = categoryFieldsConfig[catId] || [{ key: 'title', label: 'নাম' }, { key: 'address', label: 'ঠিকানা' }, { key: 'phone', label: 'মোবাইল' }];
@@ -1976,36 +1996,18 @@
                 entryData[f.key] = val;
             });
 
-            if (!serviceEntries[catId]) {
-                serviceEntries[catId] = [];
-            }
-
-            if (currentEditEntryId) {
-                const entries = serviceEntries[catId];
-                const index = entries.findIndex(e => e.id === currentEditEntryId);
-                if (index !== -1) {
-                    entries[index] = entryData;
-                }
-            } else {
-                serviceEntries[catId].push(entryData);
-            }
-
-            localStorage.setItem('site_entries', JSON.stringify(serviceEntries));
+            await db.collection('portal_entries_' + catId).doc(entryData.id).set(entryData);
             closeAddEntryModal();
             renderAdminCategoryEntries();
-            renderEmergencyList();
-            alert('তথ্য সফলভাবে সংরক্ষণ করা হয়েছে!');
+            alert('তথ্য ফায়ারবেসে সফলভাবে সংরক্ষণ করা হয়েছে এবং রিয়েল-টাইমে আপডেট হয়ে গেছে!');
         }
 
-        function deleteEntry(catId, entryId) {
+        async function deleteEntry(catId, entryId) {
             if (!isAdminLoggedIn) return;
             if (confirm('আপনি কি নিশ্চিতভাবে এই তথ্যটি মুছে ফেলতে চান?')) {
-                const entries = serviceEntries[catId] || [];
-                serviceEntries[catId] = entries.filter(e => e.id !== entryId);
-                localStorage.setItem('site_entries', JSON.stringify(serviceEntries));
+                await db.collection('portal_entries_' + catId).doc(entryId).delete();
                 renderAdminCategoryEntries();
-                renderEmergencyList();
-                alert('তথ্য সফলভাবে মুছে ফেলা হয়েছে।');
+                alert('তথ্য সফলভাবে মুছে ফেলা হয়েছে এবং রিয়েল-টাইমে আপডেট হয়েছে।');
             }
         }
     </script>
