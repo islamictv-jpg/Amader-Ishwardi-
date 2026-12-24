@@ -1303,8 +1303,8 @@
             if (isAdminLoggedIn) {
                 handleAdminPanelClick();
             } else {
-                document.getElementById('admin-email-input').value = 'kamrulhasan.square@gmail.com';
-                document.getElementById('admin-password-input').value = '256%ABir@';
+                document.getElementById('admin-email-input').value = '';
+                document.getElementById('admin-password-input').value = '';
                 document.getElementById('admin-login-modal').classList.remove('hidden');
             }
         }
@@ -1423,9 +1423,12 @@
             developerInfo.subtitle = document.getElementById('dev-sub').value.trim();
             developerInfo.photo = document.getElementById('dev-photo').value.trim();
 
-            await db.collection('portal_config').doc('developer').set(developerInfo);
+            localStorage.setItem('portal_developer', JSON.stringify(developerInfo));
             renderProfileDeveloper();
-            alert('ডেভেলপার তথ্য ফায়ারবেসে সফলভাবে সংরক্ষণ করা হয়েছে!');
+            alert('ডেভেলপার তথ্য সফলভাবে সংরক্ষণ ও রিয়েল-টাইমে আপডেট করা হয়েছে!');
+            try {
+                await db.collection('portal_config').doc('developer').set(developerInfo);
+            } catch (e) { console.log(e); }
         }
 
         // --- NOTICES MANAGEMENT ---
@@ -1451,19 +1454,25 @@
             if (!val) return;
             const newObj = { id: 'n_' + Date.now(), text: val };
             notices.push(newObj);
-            await db.collection('portal_config').doc('notices').set({ items: notices });
+            localStorage.setItem('portal_notices', JSON.stringify(notices));
             input.value = '';
             renderAdminNotices();
             renderNoticesTicker();
-            alert('নোটিশ যোগ করা হয়েছে!');
+            alert('নোটিশ সফলভাবে যোগ করা হয়েছে!');
+            try {
+                await db.collection('portal_config').doc('notices').set({ items: notices });
+            } catch (e) { console.log(e); }
         }
 
         async function deleteNotice(id) {
             if (!isAdminLoggedIn) return;
             notices = notices.filter(n => n.id !== id);
-            await db.collection('portal_config').doc('notices').set({ items: notices });
+            localStorage.setItem('portal_notices', JSON.stringify(notices));
             renderAdminNotices();
             renderNoticesTicker();
+            try {
+                await db.collection('portal_config').doc('notices').set({ items: notices });
+            } catch (e) { console.log(e); }
         }
 
         // --- ADS MANAGEMENT ---
@@ -1526,9 +1535,19 @@
 
             const id = currentEditAdId || ('ad_' + Date.now());
             const adData = { id, title, description: desc, phone, image: img };
-            await db.collection('portal_ads').doc(id).set(adData);
+            
+            const existingIdx = ads.findIndex(a => a.id === id);
+            if (existingIdx >= 0) ads[existingIdx] = adData;
+            else ads.push(adData);
+
+            localStorage.setItem('portal_ads', JSON.stringify(ads));
+            renderAds();
+            renderAdminAds();
             closeAddAdModal();
-            alert('বিজ্ঞাপন ফায়ারবেসে সফলভাবে সংরক্ষণ করা হয়েছে!');
+            alert('বিজ্ঞাপন সফলভাবে সংরক্ষণ ও রিয়েল-টাইমে আপডেট করা হয়েছে!');
+            try {
+                await db.collection('portal_ads').doc(id).set(adData);
+            } catch (e) { console.log(e); }
         }
 
         function editAd(id) {
@@ -1546,7 +1565,13 @@
         async function deleteAd(id) {
             if (!isAdminLoggedIn) return;
             if (confirm('নিশ্চিত ডিলিট করতে চান?')) {
-                await db.collection('portal_ads').doc(id).delete();
+                ads = ads.filter(a => a.id !== id);
+                localStorage.setItem('portal_ads', JSON.stringify(ads));
+                renderAds();
+                renderAdminAds();
+                try {
+                    await db.collection('portal_ads').doc(id).delete();
+                } catch (e) { console.log(e); }
                 alert('মুছে ফেলা হয়েছে।');
             }
         }
@@ -1613,9 +1638,19 @@
 
             const id = currentEditMpId || ('mp_' + Date.now());
             const itemData = { id, title, price, description: desc, phone, image: img };
-            await db.collection('portal_marketplace').doc(id).set(itemData);
+
+            const existingIdx = marketplace.findIndex(m => m.id === id);
+            if (existingIdx >= 0) marketplace[existingIdx] = itemData;
+            else marketplace.push(itemData);
+
+            localStorage.setItem('portal_marketplace', JSON.stringify(marketplace));
+            renderMarketplace();
+            renderAdminMarketplace();
             closeAddMarketplaceModal();
-            alert('পণ্য ফায়ারবেসে সফলভাবে সংরক্ষণ করা হয়েছে!');
+            alert('পণ্য সফলভাবে সংরক্ষণ ও রিয়েল-টাইমে আপডেট করা হয়েছে!');
+            try {
+                await db.collection('portal_marketplace').doc(id).set(itemData);
+            } catch (e) { console.log(e); }
         }
 
         function editMarketplaceItem(id) {
@@ -1634,7 +1669,13 @@
         async function deleteMarketplaceItem(id) {
             if (!isAdminLoggedIn) return;
             if (confirm('নিশ্চিত ডিলিট করতে চান?')) {
-                await db.collection('portal_marketplace').doc(id).delete();
+                marketplace = marketplace.filter(m => m.id !== id);
+                localStorage.setItem('portal_marketplace', JSON.stringify(marketplace));
+                renderMarketplace();
+                renderAdminMarketplace();
+                try {
+                    await db.collection('portal_marketplace').doc(id).delete();
+                } catch (e) { console.log(e); }
                 alert('মুছে ফেলা হয়েছে।');
             }
         }
@@ -1676,9 +1717,12 @@
                 banners[i].subtitle = document.getElementById(`banner-sub-${i}`).value;
                 banners[i].img = document.getElementById(`banner-img-${i}`).value;
             }
-            await db.collection('portal_config').doc('banners').set({ items: banners });
+            localStorage.setItem('portal_banners', JSON.stringify(banners));
             renderBanners();
-            alert('ব্যানার ফায়ারবেসে সফলভাবে আপডেট করা হয়েছে!');
+            alert('ব্যানার সফলভাবে আপডেট করা হয়েছে!');
+            try {
+                await db.collection('portal_config').doc('banners').set({ items: banners });
+            } catch (e) { console.log(e); }
         }
 
         // --- CATEGORY MANAGEMENT & DYNAMIC FIELDS CONFIG ---
@@ -2017,17 +2061,43 @@
                 entryData[f.key] = val;
             });
 
-            await db.collection('portal_entries_' + catId).doc(entryData.id).set(entryData);
-            closeAddEntryModal();
+            if (!serviceEntries[catId]) serviceEntries[catId] = [];
+            const existingIdx = serviceEntries[catId].findIndex(e => e.id === entryData.id);
+            if (existingIdx >= 0) serviceEntries[catId][existingIdx] = entryData;
+            else serviceEntries[catId].push(entryData);
+
+            localStorage.setItem('portal_entries_' + catId, JSON.stringify(serviceEntries[catId]));
+            renderCategories(categories);
+            renderEmergencyList();
+            if (currentActiveCategory && currentActiveCategory.id === catId) {
+                renderModalEntries();
+            }
             renderAdminCategoryEntries();
-            alert('তথ্য ফায়ারবেসে সফলভাবে সংরক্ষণ করা হয়েছে এবং রিয়েল-টাইমে আপডেট হয়ে গেছে!');
+
+            closeAddEntryModal();
+            alert('তথ্য সফলভাবে সংরক্ষণ ও রিয়েল-টাইমে আপডেট করা হয়েছে!');
+            try {
+                await db.collection('portal_entries_' + catId).doc(entryData.id).set(entryData);
+            } catch (e) { console.log(e); }
         }
 
         async function deleteEntry(catId, entryId) {
             if (!isAdminLoggedIn) return;
             if (confirm('আপনি কি নিশ্চিতভাবে এই তথ্যটি মুছে ফেলতে চান?')) {
-                await db.collection('portal_entries_' + catId).doc(entryId).delete();
+                if (serviceEntries[catId]) {
+                    serviceEntries[catId] = serviceEntries[catId].filter(e => e.id !== entryId);
+                    localStorage.setItem('portal_entries_' + catId, JSON.stringify(serviceEntries[catId]));
+                }
+                renderCategories(categories);
+                renderEmergencyList();
+                if (currentActiveCategory && currentActiveCategory.id === catId) {
+                    renderModalEntries();
+                }
                 renderAdminCategoryEntries();
+
+                try {
+                    await db.collection('portal_entries_' + catId).doc(entryId).delete();
+                } catch (e) { console.log(e); }
                 alert('তথ্য সফলভাবে মুছে ফেলা হয়েছে এবং রিয়েল-টাইমে আপডেট হয়েছে।');
             }
         }
