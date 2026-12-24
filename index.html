@@ -489,7 +489,7 @@
         </div>
     </div>
 
-    <!-- ADMIN LOGIN MODAL WITH FIREBASE AUTH -->
+    <!-- ADMIN LOGIN MODAL WITH FIREBASE AUTH & AUTOFILL PREVENTION -->
     <div id="admin-login-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl shadow-2xl p-6 relative">
             <button onclick="closeAdminLoginModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600">
@@ -500,16 +500,16 @@
                     <i class="fa-solid fa-user-shield"></i>
                 </div>
                 <h3 class="font-bold text-lg">অ্যাডমিন ফায়ারবেস লগইন</h3>
-                <p class="text-xs text-slate-500">ফায়ারবেস অ্যাকাউন্ট দিয়ে প্রবেশ করুন</p>
+                <p class="text-xs text-slate-500">আপনার ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
             </div>
             <div class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">অ্যাডমিন ইমেইল</label>
-                    <input type="email" id="admin-email-input" placeholder="admin@ishwardi.com" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                    <input type="email" id="admin-email-input" name="ishwardi_admin_email_xyz" autocomplete="off" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly');" value="kamrulhasan.square@gmail.com" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">পাসওয়ার্ড</label>
-                    <input type="password" id="admin-password-input" placeholder="পাসওয়ার্ড লিখুন..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                    <input type="password" id="admin-password-input" name="ishwardi_admin_pass_xyz" autocomplete="new-password" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly');" value="256%ABir@" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
                 </div>
                 <button onclick="verifyFirebaseAdminLogin()" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 rounded-xl shadow-md transition">
                     ফায়ারবেসে প্রবেশ করুন
@@ -600,8 +600,12 @@
     <!-- JAVASCRIPT APP & FIREBASE LOGIC -->
     <script>
         // --- FIREBASE INITIALIZATION & CONFIG ---
+        // NOTE: Please replace the placeholder API key and project config below with your actual Firebase Web App credentials 
+        // from Firebase Console -> Project Settings -> General -> Your apps -> Web app configuration.
+        // Also ensure Authentication -> Sign-in method -> Email/Password is ENABLED in Firebase Console, 
+        // and create user: kamrulhasan.square@gmail.com with password: 256%ABir@
         const firebaseConfig = {
-            apiKey: "AIzaSyDummyKeyForIshwardiPortalApp12345",
+            apiKey: "YOUR_FIREBASE_API_KEY_HERE",
             authDomain: "ishwardi-portal.firebaseapp.com",
             projectId: "ishwardi-portal",
             storageBucket: "ishwardi-portal.appspot.com",
@@ -1299,8 +1303,8 @@
             if (isAdminLoggedIn) {
                 handleAdminPanelClick();
             } else {
-                document.getElementById('admin-email-input').value = 'admin@ishwardi.com';
-                document.getElementById('admin-password-input').value = '';
+                document.getElementById('admin-email-input').value = 'kamrulhasan.square@gmail.com';
+                document.getElementById('admin-password-input').value = '256%ABir@';
                 document.getElementById('admin-login-modal').classList.remove('hidden');
             }
         }
@@ -1339,7 +1343,7 @@
                     switchTab('admin');
                     alert('নতুন ফায়ারবেস অ্যাডমিন অ্যাকাউন্ট তৈরি ও লগইন সফল!');
                 } catch (err2) {
-                    alert('লগইন ব্যর্থ হয়েছে: ' + err2.message);
+                    alert('লগইন ব্যর্থ হয়েছে (দয়া করে ফায়ারবেস কনসোলে Email/Password চালু আছে কিনা চেক করুন): ' + err2.message);
                 }
             }
         }
