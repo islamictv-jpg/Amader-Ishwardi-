@@ -1247,6 +1247,8 @@
                 return;
             }
 
+            const isTrain = currentActiveCategory.id === 'train';
+
             entries.forEach(e => {
                 const titleText = e.title || e.name || 'সেবা';
                 const subText = e.specialty || e.type || e.address || e.serviceArea || '';
@@ -1254,32 +1256,61 @@
                 const addrText = e.address || e.chamber || '';
 
                 const card = document.createElement('div');
-                card.className = "bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-4 space-y-2";
+                card.className = "bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-4 space-y-2.5";
+                
+                let trainHtml = '';
+                if (isTrain) {
+                    trainHtml = `
+                        ${e.trainNo ? `<div class="mb-1"><span class="text-xs bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300 px-2 py-0.5 rounded font-mono font-bold">ট্রেন নং: ${e.trainNo}</span></div>` : ''}
+                        ${e.fromStation && e.toStation ? `
+                            <div class="bg-cyan-50 dark:bg-cyan-950/50 border border-cyan-100 dark:border-cyan-900/60 p-3 rounded-xl my-2 flex items-center justify-between text-xs font-bold text-slate-700 dark:text-cyan-200 shadow-sm">
+                                <div class="flex items-center space-x-1.5"><i class="fa-solid fa-train-subway text-cyan-600"></i><span>${e.fromStation}</span></div>
+                                <i class="fa-solid fa-arrow-right-long text-cyan-500 mx-2 text-sm"></i>
+                                <div class="flex items-center space-x-1.5"><span>${e.toStation}</span><i class="fa-solid fa-location-dot text-rose-500"></i></div>
+                            </div>
+                        ` : ''}
+                        <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                            ${e.departureTime ? `<p><span class="font-semibold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-clock text-cyan-600 mr-1"></i> ছাড়ার সময়:</span> ${e.departureTime}</p>` : ''}
+                            ${e.arrivalTime ? `<p><span class="font-semibold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-flag-checkered text-emerald-600 mr-1"></i> পৌঁছানোর সময়:</span> ${e.arrivalTime}</p>` : ''}
+                            ${e.offDay ? `<p class="font-medium text-rose-600 dark:text-rose-400"><i class="fa-solid fa-calendar-xmark mr-1"></i> সাপ্তাহিক বন্ধ: ${e.offDay}</p>` : ''}
+                        </div>
+                    `;
+                }
+
                 card.innerHTML = `
                     <div class="flex justify-between items-start">
                         <div>
                             <h4 class="font-bold text-sm text-slate-800 dark:text-white">${titleText}</h4>
-                            ${subText ? `<p class="text-xs text-cyan-600 dark:text-cyan-400 font-semibold">${subText}</p>` : ''}
+                            ${!isTrain && subText ? `<p class="text-xs text-cyan-600 dark:text-cyan-400 font-semibold">${subText}</p>` : ''}
                         </div>
                         ${e.fee ? `<span class="text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 px-2.5 py-1 rounded-lg">ভিজিট: ${e.fee}</span>` : ''}
                         ${e.price ? `<span class="text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 px-2.5 py-1 rounded-lg">${e.price}</span>` : ''}
                     </div>
                     ${e.image ? `<img src="${e.image}" class="w-full h-32 object-cover rounded-xl mt-2" alt="Image">` : ''}
-                    <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1 pt-1">
-                        ${e.qualification ? `<p><span class="font-semibold">যোগ্যতা:</span> ${e.qualification}</p>` : ''}
-                        ${e.chamber ? `<p><span class="font-semibold">চেম্বার:</span> ${e.chamber}</p>` : ''}
-                        ${e.departments ? `<p><span class="font-semibold">বিভাগসমূহ:</span> ${e.departments}</p>` : ''}
-                        ${e.facilities ? `<p><span class="font-semibold">সুবিধা:</span> ${e.facilities}</p>` : ''}
-                        ${e.testList ? `<p><span class="font-semibold">পরীক্ষাসমূহ:</span> ${e.testList}</p>` : ''}
-                        ${e.timing ? `<p><span class="font-semibold">সময়সূচি:</span> ${e.timing}</p>` : ''}
-                        ${e.serialNote ? `<p><span class="font-semibold">সিরিয়াল:</span> ${e.serialNote}</p>` : ''}
-                        ${e.route ? `<p><span class="font-semibold">রুট:</span> ${e.route}</p>` : ''}
-                        ${e.departureTime ? `<p><span class="font-semibold">সময়:</span> ${e.departureTime}</p>` : ''}
-                    </div>
-                    ${addrText ? `<p class="text-xs text-slate-500 mb-2"><i class="fa-solid fa-location-dot"></i> ${addrText}</p>` : ''}
+                    
+                    ${isTrain ? trainHtml : `
+                        <div class="text-xs text-slate-600 dark:text-slate-300 space-y-1 pt-1">
+                            ${e.qualification ? `<p><span class="font-semibold">যোগ্যতা:</span> ${e.qualification}</p>` : ''}
+                            ${e.chamber ? `<p><span class="font-semibold">চেম্বার:</span> ${e.chamber}</p>` : ''}
+                            ${e.departments ? `<p><span class="font-semibold">বিভাগসমূহ:</span> ${e.departments}</p>` : ''}
+                            ${e.facilities ? `<p><span class="font-semibold">সুবিধা:</span> ${e.facilities}</p>` : ''}
+                            ${e.testList ? `<p><span class="font-semibold">পরীক্ষাসমূহ:</span> ${e.testList}</p>` : ''}
+                            ${e.timing ? `<p><span class="font-semibold">সময়সূচি:</span> ${e.timing}</p>` : ''}
+                            ${e.serialNote ? `<p><span class="font-semibold">সিরিয়াল:</span> ${e.serialNote}</p>` : ''}
+                            ${e.route ? `<p><span class="font-semibold">রুট:</span> ${e.route}</p>` : ''}
+                            ${e.departureTime ? `<p><span class="font-semibold">সময়:</span> ${e.departureTime}</p>` : ''}
+                        </div>
+                        ${addrText ? `<p class="text-xs text-slate-500 mb-2"><i class="fa-solid fa-location-dot"></i> ${addrText}</p>` : ''}
+                    `}
+
                     <div class="flex justify-between items-center pt-2 border-t border-slate-100 dark:border-slate-700">
-                        ${phoneText ? `<span class="text-sm font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-phone text-cyan-600"></i> ${phoneText}</span>` : '<span></span>'}
-                        ${phoneText ? `<a href="tel:${phoneText}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">${currentLang === 'bn' ? 'কল করুন' : 'Call'}</a>` : ''}
+                        ${isTrain ? `
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400"><i class="fa-solid fa-ticket text-cyan-600 mr-1"></i> অনলাইন রেলওয়ে সেবা</span>
+                            ${e.ticketLink ? `<a href="${e.ticketLink}" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl shadow transition flex items-center space-x-1.5"><i class="fa-solid fa-external-link-alt text-[10px]"></i><span>টিকিট কাটুন</span></a>` : '<span class="text-xs text-slate-400">লিংক নেই</span>'}
+                        ` : `
+                            ${phoneText ? `<span class="text-sm font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-phone text-cyan-600"></i> ${phoneText}</span>` : '<span></span>'}
+                            ${phoneText ? `<a href="tel:${phoneText}" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow">${currentLang === 'bn' ? 'কল করুন' : 'Call'}</a>` : ''}
+                        `}
                     </div>
                 `;
                 container.appendChild(card);
@@ -1862,7 +1893,8 @@
                 { key: 'toStation', label: 'গন্তব্য স্টেশন', type: 'text', placeholder: 'কমলাপুর, ঢাকা' },
                 { key: 'departureTime', label: 'ছাড়ার সময়', type: 'text', placeholder: 'সকাল ৬:৩০ মিনিট' },
                 { key: 'arrivalTime', label: 'পৌঁছানোর সময়', type: 'text', placeholder: 'দুপুর ১২:০০ টা' },
-                { key: 'offDay', label: 'সাপ্তাহিক বন্ধের দিন', type: 'text', placeholder: 'মঙ্গলবার' }
+                { key: 'offDay', label: 'সাপ্তাহিক বন্ধের দিন', type: 'text', placeholder: 'মঙ্গলবার' },
+                { key: 'ticketLink', label: 'অনলাইন টিকিট কাটার লিংক (URL)', type: 'text', placeholder: 'https://eticket.railway.gov.bd' }
             ],
             car: [
                 { key: 'title', label: 'মালিকের নাম', type: 'text', placeholder: 'মোঃ আলমগীর হোসেন' },
@@ -2080,7 +2112,10 @@
             alert('তথ্য সফলভাবে সংরক্ষণ ও রিয়েল-টাইমে আপডেট করা হয়েছে!');
             try {
                 await db.collection('portal_entries_' + catId).doc(entryData.id).set(entryData);
-            } catch (e) { console.log(e); }
+            } catch (e) {
+                console.error('Firestore save error:', e);
+                alert('সতর্কতা: লোকাল স্টোরেজে সেভ হয়েছে, কিন্তু ফায়ারবেস ক্লাউডে সেভ হয়নি!\nকারণ: ' + e.message + '\n(দয়া করে Firebase Console-এ গিয়ে Firestore Database তৈরি করা আছে কিনা এবং Rules-এ অনুমতি দেওয়া আছে কিনা চেক করুন)');
+            }
         }
 
         async function deleteEntry(catId, entryId) {
@@ -2099,7 +2134,10 @@
 
                 try {
                     await db.collection('portal_entries_' + catId).doc(entryId).delete();
-                } catch (e) { console.log(e); }
+                } catch (e) {
+                    console.error('Firestore delete error:', e);
+                    alert('সতর্কতা: ফায়ারবেস ক্লাউড থেকে ডিলিট হতে সমস্যা হয়েছে: ' + e.message);
+                }
                 alert('তথ্য সফলভাবে মুছে ফেলা হয়েছে এবং রিয়েল-টাইমে আপডেট হয়েছে।');
             }
         }
